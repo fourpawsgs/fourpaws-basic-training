@@ -1,0 +1,2266 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F8F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16120F" media="(prefers-color-scheme: dark)">
+<meta name="description" content="포포즈 경산점 보조 지도사 기초 교육 매뉴얼 · 올바른 첫걸음, 정성을 담은 마지막 배웅.">
+<title>보조 지도사 기초 교육 매뉴얼 · 포포즈 경산점</title>
+<style>
+/* ==========================================================
+   01. 토큰 — 색상은 여기서만 바꾸면 전체에 반영됩니다
+   ========================================================== */
+:root{
+  color-scheme: light dark;
+  --f-body:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,'D2Coding',monospace;
+  --f-title:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+
+  --bg:#F8F5F0;
+  --bg-2:#EFE8E0;
+  --card:#FFFFFF;
+  --card-2:#FCF9F5;
+  --ink:#51443C;
+  --ink-2:#6A594D;
+  --ink-3:#8A796D;
+  --line:#EADFD5;
+  --line-2:#DCCCC0;
+
+  --accent:#B98070;
+  --accent-deep:#A26B5C;
+  --accent-ink:#FFFFFF;
+  --accent-soft:#F1E2D9;
+
+  --best:#4C7157;
+  --best-soft:#E8EFE8;
+  --best-line:#C2D2C4;
+  --worst:#9C564A;
+  --worst-soft:#F7E5E1;
+  --worst-line:#E4C0B8;
+
+  --warn:#8E6A3C;
+  --warn-soft:#F8EDDB;
+  --warn-line:#E5D0AC;
+
+  --glow:rgba(185,128,112,.16);
+  --paper:rgba(120,90,55,.045);
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 26px -20px rgba(81,68,60,.6);
+  --shadow-lift:0 18px 40px -26px rgba(81,68,60,.75);
+  --r-lg:18px;
+  --r-md:14px;
+  --r-sm:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16120F;
+    --bg-2:#1F1915;
+    --card:#221C18;
+    --card-2:#1B1613;
+    --ink:#F1E8DD;
+    --ink-2:#CFBFAF;
+    --ink-3:#9C8A7C;
+    --line:#342B25;
+    --line-2:#483B32;
+
+    --accent:#D89D87;
+    --accent-deep:#C98A73;
+    --accent-ink:#201512;
+    --accent-soft:#3A2A24;
+
+    --best:#96C4A2;
+    --best-soft:#1D2A21;
+    --best-line:#3B5342;
+    --worst:#E7A298;
+    --worst-soft:#2E1F1C;
+    --worst-line:#573A31;
+
+    --warn:#DEB67C;
+    --warn-soft:#2A2118;
+    --warn-line:#4F3F2B;
+
+    --glow:rgba(200,140,110,.14);
+    --paper:rgba(255,220,170,.03);
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 12px 28px -22px rgba(0,0,0,.95);
+    --shadow-lift:0 20px 44px -28px rgba(0,0,0,1);
+  }
+}
+
+/* ==========================================================
+   02. 기본
+   ========================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--f-body);
+  font-size:16px;line-height:1.62;
+  color:var(--ink);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(820px 460px at 50% -14%,var(--glow),transparent 72%),
+    repeating-linear-gradient(0deg,var(--paper) 0 1px,transparent 1px 30px);
+  background-attachment:scroll;
+  min-height:100vh;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:calc(16px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body.has-nav{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+h1,h2,h3,h4{margin:0;font-family:var(--f-title);font-weight:700;letter-spacing:-.02em;line-height:1.3}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input{font:inherit;color:inherit}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+::selection{background:var(--accent-soft);color:var(--ink)}
+
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 18px}
+@media (min-width:1024px){
+  html[data-wide] .wrap{max-width:880px;padding:0 28px}
+  /* 읽기 화면은 한 줄 길이를 줄여 가독성을 지킵니다 (상단 바·하단 버튼도 같은 폭) */
+  html[data-wide] body.reading .wrap{max-width:720px}
+  html[data-wide] body.reading .nav-in{max-width:720px;padding:0 28px}
+}
+
+/* ==========================================================
+   03. 상단 바
+   ========================================================== */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.topbar-in{display:flex;align-items:center;gap:10px;height:54px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.brand svg{flex:0 0 auto;opacity:.9;color:var(--accent)}
+.brand-t{display:flex;flex-direction:column;min-width:0}
+.brand-en{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;line-height:1.2;color:var(--ink)}
+.brand-ko{font-size:10.5px;letter-spacing:.02em;color:var(--ink-3);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.tbtn{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  border:1px solid transparent;color:var(--ink-2);
+  transition:background .15s ease,border-color .15s ease,color .15s ease,transform .1s ease;
+}
+.tbtn:hover{background:var(--card);border-color:var(--line);color:var(--ink)}
+.tbtn:active{transform:scale(.95)}
+.tbtn .lb{font-size:11px;font-weight:700;letter-spacing:-.01em}
+.tbtn.wide{width:auto;padding:0 11px;gap:5px;display:flex;align-items:center}
+
+/* ==========================================================
+   04. 버튼
+   ========================================================== */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:52px;padding:14px 18px;
+  border-radius:var(--r-md);
+  font-size:15.5px;font-weight:700;letter-spacing:-.015em;
+  background:var(--accent);color:var(--accent-ink);
+  border:1px solid transparent;
+  box-shadow:0 10px 24px -16px color-mix(in srgb,var(--accent-deep) 90%,transparent);
+  transition:transform .12s ease,filter .15s ease,background .15s ease,border-color .15s ease;
+}
+.btn:active{transform:translateY(1px) scale(.997);filter:brightness(.97)}
+.btn .ic{flex:0 0 auto;display:grid;place-items:center}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line-2);box-shadow:var(--shadow);font-weight:650}
+.btn.ghost:active{filter:none;background:var(--card-2)}
+.btn.soft{background:var(--accent-soft);color:var(--accent-deep);border-color:transparent;box-shadow:none;font-weight:650}
+.btn.sm{min-height:44px;padding:11px 14px;font-size:14px;border-radius:12px}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn[disabled]{opacity:.45;pointer-events:none;box-shadow:none}
+.btn-row{display:grid;gap:9px}
+@media (min-width:600px){.btn-row.two{grid-template-columns:1fr 1fr}}
+
+/* ==========================================================
+   05. 홈
+   ========================================================== */
+.hero{padding:26px 0 6px;animation:rise .42s cubic-bezier(.2,.7,.3,1) both}
+.kicker{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase}
+.kicker .krule{width:22px;height:1px;background:var(--line-2);flex:0 0 auto}
+h1.display{
+  margin-top:14px;
+  font-size:clamp(29px,7.6vw,42px);
+  line-height:1.18;letter-spacing:-.03em;font-weight:700;
+  color:var(--ink);
+}
+h1.display em{font-style:normal;color:var(--accent-deep);display:block}
+@media (prefers-color-scheme: dark){h1.display em{color:var(--accent)}}
+.slogan{margin-top:12px;font-size:14.5px;color:var(--ink-2);letter-spacing:-.01em}
+.intro{
+  margin-top:16px;padding:15px 16px;border-radius:var(--r-md);
+  background:var(--card-2);border:1px solid var(--line);
+  font-size:13.5px;line-height:1.72;color:var(--ink-2);
+  word-break:keep-all;
+}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px 13px;box-shadow:var(--shadow);min-width:0}
+.stat .k{display:block;font-size:11px;letter-spacing:.06em;color:var(--ink-3)}
+.stat .v{display:flex;align-items:baseline;gap:3px;font-family:var(--f-mono);font-size:23px;line-height:1.2;margin-top:3px;color:var(--ink)}
+.stat .v small{font-family:var(--f-body);font-size:11.5px;color:var(--ink-3);font-weight:500;margin-left:2px}
+.stat .seg{display:flex;gap:3px;margin-top:9px}
+.stat .seg i{flex:1;height:4px;border-radius:2px;background:var(--bg-2);border:1px solid var(--line)}
+.stat .seg i.on{background:var(--accent);border-color:transparent}
+.cta{margin-top:18px;display:grid;gap:9px}
+.note-line{margin-top:10px;text-align:center;font-size:11.5px;color:var(--ink-3)}
+.block{margin-top:26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.block-h h2{font-size:15px;letter-spacing:-.02em}
+.block-h span{font-size:11.5px;color:var(--ink-3)}
+.rules{display:grid;gap:8px}
+@media (min-width:720px){.rules{grid-template-columns:repeat(3,1fr)}}
+.rule{display:flex;gap:10px;background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0}
+.rule .n{font-family:var(--f-mono);font-size:10.5px;color:var(--accent-deep);padding-top:2px}
+@media (prefers-color-scheme: dark){.rule .n{color:var(--accent)}}
+.rule b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:2px}
+.rule span.t{font-size:12px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+
+.resume{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;margin-top:16px;
+  padding:13px 14px;border-radius:var(--r-md);
+  border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,var(--card)),var(--card));
+  box-shadow:var(--shadow);transition:transform .12s ease;
+}
+.resume:active{transform:scale(.995)}
+.resume .ri{font-size:18px;flex:0 0 auto}
+.resume .rm{flex:1;min-width:0}
+.resume b{display:block;font-size:13.5px;letter-spacing:-.01em}
+.resume span{display:block;font-size:11.5px;color:var(--ink-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume .go{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent-deep);white-space:nowrap}
+@media (prefers-color-scheme: dark){.resume .go{color:var(--accent)}}
+
+.foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:11px;line-height:1.8;color:var(--ink-3)}
+.foot .en{display:block;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.22em;margin-top:8px;color:var(--ink-3)}
+.foot .mini{max-width:230px;margin:12px auto 0}
+
+/* ==========================================================
+   06. STEP 헤더 · 진행 바
+   ========================================================== */
+.stephead{padding:16px 0 0;animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+.crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3)}
+.crumb .cat{color:var(--ink-2);font-weight:600}
+.crumb .dot{width:2.5px;height:2.5px;border-radius:50%;background:var(--line-2);opacity:.9}
+.crumb .mono{font-size:11px}
+.stepnum{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:10px}
+.stepnum .no{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--accent-deep)}
+@media (prefers-color-scheme: dark){.stepnum .no{color:var(--accent)}}
+.pips{display:flex;gap:3px;margin-top:9px}
+.pips i{flex:1;height:4px;border-radius:2px;background:var(--bg-2);border:1px solid var(--line);min-width:0;transition:background .3s ease}
+.pips i.seen{background:color-mix(in srgb,var(--accent) 45%,var(--bg-2));border-color:transparent}
+.pips i.cur{background:var(--accent);border-color:transparent;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent)}
+.pips-wrap{margin-top:4px}
+h1.steptitle{margin-top:14px;font-size:clamp(21px,5.4vw,27px);line-height:1.32;letter-spacing:-.03em}
+.rolebanner{
+  display:flex;align-items:flex-start;gap:9px;margin-top:14px;padding:11px 13px;
+  border-radius:12px;border:1px dashed color-mix(in srgb,var(--accent) 55%,var(--line));
+  background:color-mix(in srgb,var(--accent) 8%,var(--card));
+  font-size:12.5px;font-weight:700;line-height:1.5;color:var(--accent-deep);
+  word-break:keep-all;
+}
+@media (prefers-color-scheme: dark){.rolebanner{color:var(--accent)}}
+
+/* ==========================================================
+   07. 카드 공통
+   ========================================================== */
+.cards{display:grid;gap:11px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:15px 16px 16px;box-shadow:var(--shadow);min-width:0;animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+.card.tint{background:var(--card-2)}
+.card-h{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.card-h .ci{display:grid;place-items:center;color:var(--ink-3);flex:0 0 auto}
+.card-h .ct{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
+.card-h .cnt{margin-left:auto;font-family:var(--f-mono);font-size:10.5px;color:var(--ink-3)}
+.card p{font-size:14px;line-height:1.72;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.card p + p{margin-top:8px}
+.card strong{color:var(--ink);font-weight:700}
+
+/* 리스트 (점·번호) */
+.list{display:grid;gap:8px}
+.list li{position:relative;padding-left:17px;font-size:14px;line-height:1.68;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.list li::before{content:'';position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--line-2)}
+.list.ol{counter-reset:li}
+.list.ol li{padding-left:24px;counter-increment:li}
+.list.ol li::before{
+  content:counter(li);top:.18em;left:0;width:17px;height:17px;border-radius:5px;
+  background:var(--bg-2);border:1px solid var(--line);color:var(--ink-3);
+  font-family:var(--f-mono);font-size:10px;display:grid;place-items:center;line-height:1;
+}
+.list li b{color:var(--ink);font-weight:700}
+
+/* ==========================================================
+   08. 보호자 응대 멘트 (말풍선)
+   ========================================================== */
+.speechcard{
+  margin-top:14px;border-radius:var(--r-lg);border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));
+  background:var(--accent-soft);padding:15px 16px 16px;box-shadow:var(--shadow);
+  animation:rise .34s cubic-bezier(.2,.7,.3,1) both;
+}
+.speechcard-h{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.speechcard-h .sv{display:grid;place-items:center;color:var(--accent-deep)}
+@media (prefers-color-scheme: dark){.speechcard-h .sv{color:var(--accent)}}
+.speechcard-h .st{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--accent-deep)}
+@media (prefers-color-scheme: dark){.speechcard-h .st{color:var(--accent)}}
+.speechcard-h .sub{margin-left:auto;font-size:10px;letter-spacing:.06em;color:color-mix(in srgb,var(--ink-3) 90%,var(--accent))}
+.flow{display:grid;gap:10px}
+.bubble{
+  position:relative;background:var(--card);border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line));
+  border-radius:14px;border-top-left-radius:4px;padding:11px 13px;
+  font-size:15px;line-height:1.72;font-weight:600;color:var(--ink);
+  letter-spacing:-.012em;word-break:keep-all;overflow-wrap:anywhere;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset;
+}
+@media (prefers-color-scheme: dark){.bubble{box-shadow:none}}
+.donote{
+  display:flex;gap:8px;align-items:flex-start;
+  padding:9px 11px;border-radius:10px;
+  background:color-mix(in srgb,var(--card) 72%,var(--accent-soft));
+  border:1px dashed color-mix(in srgb,var(--accent) 38%,var(--line));
+  font-size:12.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all;
+}
+.donote .dk{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--accent-deep);border:1px solid currentColor;border-radius:4px;padding:1px 5px;margin-top:2px;white-space:nowrap}
+@media (prefers-color-scheme: dark){.donote .dk{color:var(--accent)}}
+.flowh{
+  display:flex;align-items:center;gap:8px;margin-top:4px;
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.02em;color:var(--ink-3);
+}
+.flowh::after{content:'';flex:1;height:1px;background:color-mix(in srgb,var(--accent) 22%,var(--line))}
+.flowh b{color:var(--ink-2);font-weight:700}
+
+/* ==========================================================
+   09. BEST / WORST
+   ========================================================== */
+.bw{margin-top:16px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);overflow:hidden;animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+.bw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:8px;background:var(--card-2);border-bottom:1px solid var(--line)}
+.bw-tab{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+  border-radius:11px;font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--ink-3);
+  transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.bw-tab .ic{display:grid;place-items:center}
+.bw-tab[aria-selected="true"]{background:var(--card);box-shadow:var(--shadow)}
+.bw-tab[data-tab="best"][aria-selected="true"]{color:var(--best)}
+.bw-tab[data-tab="worst"][aria-selected="true"]{color:var(--worst)}
+.bw-body{padding:15px 16px 17px}
+.bw-panel{animation:rise .28s ease both}
+.bw-panel[hidden]{display:none}
+.bw-label{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.1em;margin-bottom:9px}
+.bw-panel.best .bw-label{color:var(--best)}
+.bw-panel.worst .bw-label{color:var(--worst)}
+.bw-panel .list li::before{background:currentColor;opacity:.45}
+.bw-panel.best .list li::before{background:var(--best)}
+.bw-panel.worst .list li::before{background:var(--worst)}
+.bw-panel .list li{color:var(--ink-2)}
+.quote-worst{
+  margin-top:11px;padding:11px 13px;border-radius:4px 12px 12px 4px;
+  background:var(--worst-soft);border:1px solid var(--worst-line);border-left:3px solid var(--worst);
+  font-size:13.5px;line-height:1.66;color:var(--ink);font-weight:600;word-break:keep-all;
+}
+.quote-worst .ql{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--worst);margin-bottom:3px}
+.supp{
+  margin-top:11px;padding:11px 13px;border-radius:11px;
+  background:var(--card-2);border:1px dashed var(--line-2);
+}
+.supp-h{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+.supp-chip{
+  font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-2);
+  border:1px solid var(--line-2);border-radius:999px;padding:1px 7px;background:var(--card);
+}
+.supp-k{font-size:10.5px;font-weight:700;letter-spacing:.02em;color:var(--ink-3)}
+.supp p{font-size:12.5px;line-height:1.66;color:var(--ink-2);word-break:keep-all}
+.supp-note{margin-top:9px;font-size:10.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
+
+/* ==========================================================
+   10. 강조 카드 (영향 / 주의 / 확인 / 포인트 / 학습)
+   ========================================================== */
+.impact{margin-top:14px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);padding:15px 16px;animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+.impact .card-h .ci{color:var(--worst)}
+.caution{
+  margin-top:14px;border-radius:var(--r-lg);padding:15px 16px 16px;
+  background:var(--warn-soft);border:1px solid var(--warn-line);
+  border-left:4px solid var(--warn);box-shadow:var(--shadow);
+  animation:rise .34s cubic-bezier(.2,.7,.3,1) both;
+}
+.caution.critical{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--worst) 14%,var(--card)),var(--worst-soft));
+  border-color:var(--worst-line);border-left-color:var(--worst);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--worst) 18%,transparent),var(--shadow);
+}
+.caution .ch{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.caution .ci{display:grid;place-items:center;color:var(--warn)}
+.caution.critical .ci{color:var(--worst)}
+.caution .ct{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--warn)}
+.caution.critical .ct{color:var(--worst)}
+.caution .badge{margin-left:auto;font-size:9.5px;font-weight:800;letter-spacing:.06em;border:1px solid currentColor;border-radius:999px;padding:1px 7px;color:inherit;opacity:.75}
+.caution p{font-size:14px;line-height:1.7;font-weight:600;color:var(--ink);word-break:keep-all}
+.caution p + p{margin-top:7px}
+.check{margin-top:14px;border-radius:var(--r-lg);padding:14px 16px;background:var(--card-2);border:1px solid var(--line);box-shadow:var(--shadow);animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+.check .ch{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.check .ci{display:grid;place-items:center;color:var(--accent-deep)}
+@media (prefers-color-scheme: dark){.check .ci{color:var(--accent)}}
+.check .ct{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink-3)}
+.check p{font-size:13.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
+.keypoint{
+  margin-top:14px;border-radius:var(--r-lg);padding:15px 16px;
+  background:var(--ink);color:var(--bg);
+  animation:rise .34s cubic-bezier(.2,.7,.3,1) both;
+}
+.keypoint .kt{font-size:10px;letter-spacing:.14em;font-weight:800;color:color-mix(in srgb,var(--bg) 62%,var(--ink));margin-bottom:6px}
+.keypoint p{font-size:14.5px;line-height:1.66;font-weight:700;letter-spacing:-.015em;color:var(--bg);word-break:keep-all}
+.learn{margin-top:14px;border-radius:var(--r-lg);padding:15px 16px;background:var(--card);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));box-shadow:var(--shadow);animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+.learn .ch{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.learn .ci{display:grid;place-items:center;color:var(--accent-deep)}
+@media (prefers-color-scheme: dark){.learn .ci{color:var(--accent)}}
+.learn .ct{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--accent-deep)}
+@media (prefers-color-scheme: dark){.learn .ct{color:var(--accent)}}
+
+/* CASE 카드 */
+.casecard{border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);overflow:hidden;animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+.casecard + .casecard{margin-top:11px}
+.casecard-h{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--card-2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.casecard-h .cn{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--accent-deep);border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:5px;padding:1px 6px}
+@media (prefers-color-scheme: dark){.casecard-h .cn{color:var(--accent)}}
+.casecard-h h3{font-size:14px;letter-spacing:-.02em}
+.casecard-b{padding:13px 14px 15px;display:grid;gap:10px}
+.casecard-b p{font-size:13.5px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
+.casecard-b .bubble{font-size:14.5px}
+
+/* 번호 섹션 내 라벨 (STEP 17 등) */
+.subsec{margin-top:14px}
+.subsec:first-child{margin-top:0}
+.subsec-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--ink);margin-bottom:6px}
+.subsec-h .dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+
+/* ==========================================================
+   11. 하단 내비게이션
+   ========================================================== */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:35;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);
+  backdrop-filter:saturate(180%) blur(16px);
+  border-top:1px solid var(--line);
+  padding:9px 0 calc(9px + env(safe-area-inset-bottom));
+}
+.nav-in{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;max-width:720px;margin:0 auto;padding:0 18px}
+@media (min-width:1024px){html[data-wide] .nav-in{max-width:880px;padding:0 28px}}
+.nav .btn{min-height:50px}
+.nav .tocbtn{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:56px;height:50px;
+  border-radius:12px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);
+  box-shadow:var(--shadow);
+}
+.nav .tocbtn:active{transform:scale(.97)}
+.nav-right{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+
+/* ==========================================================
+   12. 목차 · 검색
+   ========================================================== */
+.searchwrap{margin-top:16px;position:relative}
+.searchbox{
+  display:flex;align-items:center;gap:9px;
+  padding:0 12px;height:50px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line-2);box-shadow:var(--shadow);
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+.searchbox:focus-within{border-color:color-mix(in srgb,var(--accent) 70%,var(--line-2));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.searchbox svg{flex:0 0 auto;color:var(--ink-3)}
+.searchbox input{
+  flex:1;min-width:0;border:0;outline:0;background:none;
+  font-size:15px;color:var(--ink);letter-spacing:-.01em;
+}
+.searchbox input::placeholder{color:var(--ink-3)}
+.searchbox input::-webkit-search-cancel-button,
+.searchbox input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.searchbox .clr{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--ink-3)}
+.searchbox .clr:hover{background:var(--bg-2)}
+.hintrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.hint{
+  font-size:11.5px;padding:5px 9px;border-radius:999px;
+  border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);
+}
+.hint:active{background:var(--accent-soft)}
+.searchmeta{margin-top:12px;font-size:12px;color:var(--ink-3)}
+.searchmeta b{color:var(--ink);font-weight:700}
+
+.cat{margin-top:18px;animation:rise .34s ease both}
+.cat-h{display:flex;align-items:center;gap:9px;margin-bottom:9px;padding:0 2px}
+.cat-h .cno{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;color:var(--accent-deep);padding-top:2px}
+@media (prefers-color-scheme: dark){.cat-h .cno{color:var(--accent)}}
+.cat-h h2{font-size:14px;letter-spacing:-.025em;flex:1;min-width:0}
+.cat-h .cmeta{font-size:10.5px;color:var(--ink-3);font-family:var(--f-mono);white-space:nowrap}
+.steps{display:grid;gap:7px}
+@media (min-width:760px){html[data-wide] .steps{grid-template-columns:1fr 1fr}}
+.stepbtn{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  padding:12px 13px;border-radius:13px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .1s ease,border-color .16s ease,background .16s ease;
+  min-width:0;
+}
+.stepbtn:active{transform:scale(.995);border-color:var(--line-2)}
+.stepbtn .sn{
+  flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  font-family:var(--f-mono);font-size:11.5px;
+  background:var(--bg-2);border:1px solid var(--line);color:var(--ink-2);
+}
+.stepbtn.visited .sn{background:color-mix(in srgb,var(--accent) 16%,var(--card));border-color:color-mix(in srgb,var(--accent) 40%,var(--line));color:var(--accent-deep)}
+@media (prefers-color-scheme: dark){.stepbtn.visited .sn{color:var(--accent)}}
+.stepbtn .sm{flex:1;min-width:0}
+.stepbtn .stt{display:block;font-size:13.5px;font-weight:650;letter-spacing:-.02em;color:var(--ink);line-height:1.42;word-break:keep-all}
+.stepbtn .smeta{display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap}
+.badge{
+  font-size:9.5px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:1px 6px;
+  border:1px solid var(--line-2);color:var(--ink-3);background:var(--card-2);white-space:nowrap;
+}
+.badge.seen{color:var(--accent-deep);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+@media (prefers-color-scheme: dark){.badge.seen{color:var(--accent)}}
+.badge.observe{color:var(--ink-2);background:var(--bg-2)}
+.badge.pend{color:var(--warn);border-color:var(--warn-line);background:var(--warn-soft)}
+.stepbtn .chev{flex:0 0 auto;color:var(--line-2)}
+.stepbtn.pending{opacity:.72;pointer-events:none;background:var(--card-2);border-style:dashed}
+.pendingcard{
+  display:flex;gap:11px;align-items:flex-start;
+  padding:14px 15px;border-radius:var(--r-lg);
+  border:1px dashed var(--line-2);background:var(--card-2);
+}
+.pendingcard .pi{font-size:17px;flex:0 0 auto}
+.pendingcard b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:3px}
+.pendingcard p{font-size:12.5px;line-height:1.62;color:var(--ink-2);word-break:keep-all}
+
+/* 검색 결과 */
+.results{display:grid;gap:8px;margin-top:12px}
+.rhit{
+  display:block;width:100%;text-align:left;padding:13px 14px;border-radius:13px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .1s ease,border-color .16s ease;
+}
+.rhit:active{transform:scale(.995);border-color:var(--line-2)}
+.rhit .rno{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:var(--accent-deep)}
+@media (prefers-color-scheme: dark){.rhit .rno{color:var(--accent)}}
+.rhit .rt{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-top:2px;line-height:1.42;word-break:keep-all}
+.rhit .rcat{display:block;font-size:11px;color:var(--ink-3);margin-top:1px}
+.rhit .rsn{
+  display:flex;gap:7px;align-items:flex-start;margin-top:8px;padding-top:8px;
+  border-top:1px dashed var(--line);
+  font-size:12px;line-height:1.58;color:var(--ink-2);word-break:keep-all;
+}
+.rhit .rsn .rk{
+  flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.02em;color:var(--ink-3);
+  border:1px solid var(--line-2);border-radius:4px;padding:1px 5px;margin-top:1px;white-space:nowrap;background:var(--card-2);
+}
+mark{background:color-mix(in srgb,var(--accent) 26%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+html[data-empty] .empty{display:block}
+
+/* ==========================================================
+   13. 복습 화면 (주의사항 · WORST 모아보기)
+   ========================================================== */
+.pagehead{padding:20px 0 0;animation:rise .34s ease both}
+.pagehead .kick{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase}
+.pagehead h1{margin-top:10px;font-size:clamp(22px,5.6vw,28px);letter-spacing:-.03em;line-height:1.28}
+.pagehead .lede{margin-top:9px;font-size:13px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
+.group{margin-top:20px}
+.group-h{display:flex;align-items:center;gap:9px;margin-bottom:9px;padding:0 2px}
+.group-h .cno{font-family:var(--f-mono);font-size:10.5px;color:var(--accent-deep)}
+@media (prefers-color-scheme: dark){.group-h .cno{color:var(--accent)}}
+.group-h h2{font-size:13.5px;letter-spacing:-.02em;flex:1;min-width:0}
+.group-h .gmeta{font-size:10.5px;color:var(--ink-3);font-family:var(--f-mono)}
+.item{
+  width:100%;text-align:left;padding:13px 14px;border-radius:13px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .1s ease,border-color .14s ease;
+}
+.item:active{transform:scale(.996)}
+.item + .item{margin-top:7px}
+.item-h{display:flex;align-items:center;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.item-h .sn{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;color:var(--ink-3)}
+.item-h .kind{font-size:9.5px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:1px 6px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--card-2)}
+.item-h .kind.crit{color:var(--worst);border-color:var(--worst-line);background:var(--worst-soft)}
+.item-h .kind.warn{color:var(--warn);border-color:var(--warn-line);background:var(--warn-soft)}
+.item-h .kind.check{color:var(--accent-deep);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+@media (prefers-color-scheme: dark){.item-h .kind.check{color:var(--accent)}}
+.item-h .go{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--accent-deep);white-space:nowrap}
+@media (prefers-color-scheme: dark){.item-h .go{color:var(--accent)}}
+.item p{font-size:13.5px;line-height:1.66;color:var(--ink);font-weight:600;word-break:keep-all}
+.item .stt{display:block;font-size:11px;color:var(--ink-3);margin-top:5px;word-break:keep-all}
+
+.worstitem{border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);overflow:hidden;animation:rise .3s ease both}
+.worstitem + .worstitem{margin-top:8px}
+.worstitem-h{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:13px 14px;
+  transition:background .14s ease;
+}
+.worstitem-h:active{background:var(--card-2)}
+.worstitem-h .num{
+  flex:0 0 auto;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;margin-top:1px;
+  font-family:var(--f-mono);font-size:10px;background:var(--worst-soft);color:var(--worst);border:1px solid var(--worst-line);
+}
+.worstitem-h .wt{flex:1;min-width:0;font-size:13.5px;line-height:1.6;color:var(--ink);font-weight:650;letter-spacing:-.01em;word-break:keep-all}
+.worstitem-h .wg{flex:0 0 auto;color:var(--ink-3);transition:transform .2s ease;margin-top:3px}
+.worstitem[open] .worstitem-h .wg{transform:rotate(180deg)}
+.worstitem-b{padding:0 14px 15px 44px;display:grid;gap:10px;animation:rise .24s ease both}
+.worstitem-b .stl{font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin-bottom:4px;font-weight:700}
+.worstitem-b p{font-size:12.5px;line-height:1.66;color:var(--ink-2);word-break:keep-all}
+.worstitem-b .jump{margin-top:2px}
+
+/* ==========================================================
+   14. 완료 화면
+   ========================================================== */
+.done{padding:26px 0 0;text-align:center;animation:rise .4s cubic-bezier(.2,.7,.3,1) both}
+.done-mark{
+  width:74px;height:74px;margin:0 auto;border-radius:50%;
+  display:grid;place-items:center;
+  border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--line));
+  background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--accent) 16%,var(--card)),var(--card));
+  color:var(--accent-deep);
+}
+@media (prefers-color-scheme: dark){.done-mark{color:var(--accent)}}
+.done .kick{margin-top:16px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink-3)}
+.done h1{margin-top:10px;font-size:clamp(22px,5.8vw,29px);line-height:1.3;letter-spacing:-.03em}
+.done .lines{margin-top:14px;display:grid;gap:8px;text-align:left}
+.done .lines p{
+  padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);
+  font-size:13px;line-height:1.68;color:var(--ink-2);word-break:keep-all;
+}
+.noticebox{margin-top:14px;padding:13px 15px;border-radius:12px;background:var(--warn-soft);border:1px solid var(--warn-line);text-align:left}
+.noticebox .nb-h{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--warn);margin-bottom:5px}
+.noticebox p{font-size:12.5px;line-height:1.66;color:var(--ink-2);word-break:keep-all}
+.disclaim{margin-top:11px;padding:12px 14px;border-radius:12px;background:var(--card-2);border:1px dashed var(--line-2);text-align:left;font-size:11.5px;line-height:1.7;color:var(--ink-3);word-break:keep-all}
+.done-acts{margin-top:20px;display:grid;gap:9px;text-align:left}
+
+/* ==========================================================
+   15. 모달 · 토스트
+   ========================================================== */
+.modal-back{
+  position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+  padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));
+  background:rgba(30,22,17,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  animation:fade .2s ease both;
+}
+@media (min-width:640px){.modal-back{align-items:center}}
+.modal{
+  width:100%;max-width:400px;background:var(--card);border:1px solid var(--line-2);
+  border-radius:20px;padding:20px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);
+  animation:pop .22s cubic-bezier(.2,.8,.3,1) both;
+}
+.modal .mi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-line);margin-bottom:12px}
+.modal h3{font-size:17px;letter-spacing:-.02em}
+.modal p{margin-top:7px;font-size:13px;line-height:1.66;color:var(--ink-2);word-break:keep-all}
+.modal .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.modal .acts .btn{min-height:48px;font-size:14.5px}
+.toast{
+  position:fixed;left:50%;transform:translate(-50%,10px);
+  bottom:calc(120px + env(safe-area-inset-bottom));
+  z-index:70;max-width:min(420px,calc(100vw - 36px));
+  padding:11px 15px;border-radius:12px;
+  background:var(--ink);color:var(--bg);
+  font-size:12.5px;line-height:1.5;font-weight:600;text-align:center;
+  box-shadow:0 18px 40px -20px rgba(0,0,0,.6);
+  opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+  word-break:keep-all;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ==========================================================
+   16. 애니메이션
+   ========================================================== */
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.screen{animation:screenIn .3s cubic-bezier(.2,.7,.3,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@media print{.nav,.topbar,.toast,.modal-back{display:none!important}body{padding:0}}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<div id="modal-root"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><div class="wrap" style="padding:24px 18px"><p>이 교육 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></div></noscript>
+<script>
+/* ============================================================
+   TRAINING_DATA — 교육 콘텐츠 원본
+   ------------------------------------------------------------
+   · 이 객체만 수정하면 목차·검색·진행 바·복습 화면이 자동 반영됩니다.
+   · STEP을 추가/삭제하면 전체 단계 수와 번호가 자동으로 다시 매겨집니다.
+   · fields: title / notice / goal / tasks / flow / guidance / branch /
+             cases / best / worst / impact / cautions / checks /
+             keyPoints / learning / role
+   · flow 항목: {k:'say'} 응대 멘트 / {k:'do'} 행동 지침 메모 /
+                {k:'h'} 단계 소제목 / {k:'caution', ref:n} cautions[n] 인용
+   ============================================================ */
+window.TRAINING_DATA = {
+  meta: {
+    org: 'FOUR PAWS',
+    course: '경산점 기초 교육',
+    title: '보조 지도사 기초 교육 매뉴얼',
+    slogan: '올바른 첫걸음, 정성을 담은 마지막 배웅.',
+    footerEn: 'FOUR PAWS GYEONGSAN · BASIC TRAINING',
+    observeBanner: '담당 지도사 수행 업무 · 보조 지도사 관찰 및 학습',
+    intro: '“반려동물 장례지도사로서 첫걸음을 내딛는 여러분을 위한 기초 실무 가이드입니다. 장례 진행 순서에 따라 보조 지도사의 업무와 보호자 응대 방법을 차근차근 학습해 보세요.”',
+    completeTitle: '현재 제공된 기초 교육 열람 완료',
+    completeLines: [
+      '“오늘 배운 작은 행동 하나하나가 보호자에게는 소중한 마지막 기억이 됩니다.”',
+      '“교육 내용을 충분히 숙지한 후 선임 지도사와 함께 실무를 연습해 주세요.”'
+    ],
+    pendingNotice: '화장 이후 및 장례 마무리(CATEGORY 05) 교육 내용은 아직 준비 중입니다.',
+    disclaimer: '이 웹사이트의 열람 완료는 실제 실무 수행 자격이나 교육 수료 인증을 의미하지 않습니다.'
+  },
+
+  categories: [
+    {
+      no: '01',
+      title: '보호자 맞이 및 초기 응대',
+      steps: [
+        {
+          id: 's01',
+          title: '보호자 마중 및 아이 인수',
+          goal: ['보호자와 처음 마주하는 순간부터 아이에 대한 예우를 갖추고 장례지도사로서 신뢰감을 형성한다.'],
+          tasks: [
+            '보호자가 주차장에 도착하면 보조 지도사가 직접 마중을 나간다.',
+            '예약 시간과 아이의 이름을 확인한 후 아이를 조심스럽게 인수한다.'
+          ],
+          flow: [
+            { k: 'say', t: '“몇 시에 오시기로 한 ○○이 보호자님 맞으실까요?”' },
+            { k: 'say', t: '“아이는 제가 안고 안으로 모시겠습니다. 보호자님께서는 우리 아이를 위해 챙겨오신 간식이나 물품이 있다면 다 함께 챙겨서 아이 뒤를 따라 이동하시겠습니다.”' }
+          ],
+          guidance: {
+            label: '행동 지침',
+            items: [
+              '아이를 안정적으로 안고 보호자와 함께 염습실로 이동한다.',
+              '보호자가 아이의 뒤를 따라 이동할 수 있도록 걸음 속도를 맞춘다.'
+            ]
+          },
+          best: {
+            items: [
+              '보호자가 도착하면 직접 마중을 나간다.',
+              '예약 시간과 아이의 이름을 정확히 확인한다.',
+              '아이의 몸을 안정적으로 받쳐 조심스럽게 안는다.',
+              '보호자가 잘 따라오고 있는지 확인하며 이동한다.'
+            ],
+            why: '보호자가 처음 마주하는 사람이 지도사이므로, 마중과 인수 방식이 곧 장례식장의 태도로 기억된다.',
+            impression: '우리 아이를 소중히 대하는 곳이라는 안심과 신뢰로 이어진다.'
+          },
+          worst: {
+            items: [
+              '보호자가 직접 아이를 안고 들어올 때까지 기다리는 행동',
+              '“예약하셨어요?”라고 무심하게 묻는 행동',
+              '아이를 물건처럼 급하게 받아 드는 행동',
+              '보호자가 따라오는지 확인하지 않고 빠르게 이동하는 행동'
+            ],
+            why: '아이를 물건처럼 다루는 인상을 주고, 첫 접점에서 신뢰가 만들어지지 않는다.',
+            feeling: '내 가족이 존중받지 못한다는 서운함과 불안.',
+            fix: '도착 전에 밖에서 기다렸다가, 예약 시간과 아이 이름을 먼저 확인하고 두 손으로 받쳐 안는다.'
+          },
+          impact: [
+            '보호자는 첫 방문부터 자신의 가족이 충분히 존중받지 못한다고 느끼거나 장례지도사에 대한 신뢰를 형성하기 어려울 수 있다.'
+          ],
+          keyPoints: [
+            '보호자가 처음 마주하는 지도사의 말투와 행동은 장례식장 전체에 대한 첫인상이 될 수 있다.'
+          ]
+        },
+        {
+          id: 's02',
+          title: '염습실 안내 및 아이 상태 확인',
+          goal: ['아이의 상태를 정확히 파악하고 예우를 갖춰 염습을 준비한다.'],
+          flow: [
+            { k: 'say', t: '“보호자님, 간단한 상태 체크를 위하여 아이를 옆쪽으로 뉘여주도록 하겠습니다.”' }
+          ],
+          guidance: {
+            label: '행동 지침',
+            items: [
+              '염습대 위에 깔린 한지 위로 아이를 조심스럽게 눕혀준다.',
+              '전체적인 시야로 아이의 컨디션을 확인한다.',
+              '입, 코, 항문에서 체액이 흘러나오는 부분이 있는지 확인한다.',
+              '다리를 살짝 만져보며 사후경직이 어느 정도 진행되어 있는지 확인한다.'
+            ]
+          },
+          best: {
+            items: [
+              '아이의 몸을 움직이기 전에 보호자에게 먼저 안내한다.',
+              '아이의 상태를 차분하고 세심하게 확인한다.',
+              '아이의 몸을 무리하게 움직이지 않는다.'
+            ],
+            why: '움직임 하나에도 보호자의 시선이 머무르므로, 설명이 먼저 있고 손이 그다음에 가야 아이가 예우를 받는다.',
+            impression: '상태를 세심하게 살피는 사람이라는 신뢰.'
+          },
+          worst: {
+            items: [
+              '보호자에게 설명하지 않고 갑자기 아이의 몸을 움직이는 행동',
+              '사후경직 상태를 확인하기 위해 다리를 강하게 움직이는 행동',
+              '아이의 상태를 보고 놀라거나 당황하는 표정을 짓는 행동',
+              '보호자가 듣기에 불편할 수 있는 상태를 지나치게 직설적으로 표현하는 행동'
+            ],
+            why: '확인 과정을 설명 없이 진행하면 아이의 몸을 함부로 다룬다고 느껴진다.',
+            feeling: '아이의 마지막 모습이 훼손될까 하는 불안.',
+            fix: '손을 대기 전에 “상태를 확인하겠다”고 한마디 하고, 놀라지 않는 표정으로 담담하게 살핀다.'
+          },
+          impact: [
+            '보호자는 아이의 몸이 함부로 다뤄진다고 느끼거나 아이의 마지막 모습에 대한 불안감이 커질 수 있다.'
+          ],
+          cautions: [
+            { kind: 'warn', label: '필수 주의사항', text: '특이사항이 확인되거나 판단하기 어려운 상태라면 임의로 처리하지 않고 담당 지도사 또는 선임 지도사에게 확인한다.' }
+          ]
+        },
+        {
+          id: 's03',
+          title: '염습 사전 안내 및 상담실 이동',
+          goal: ['보호자가 염습 과정과 이후 장례 절차를 이해하고 안심할 수 있도록 안내한다.'],
+          flow: [
+            { k: 'say', t: '“보호자님, 우리 아이들이 떠나고 나면 사후경직이라고 해서 몸이 뻣뻣하게 굳어지게 됩니다. 근육결대로 부드럽게 마사지를 통해서 우리 아이가 편안히 누워 잘 수 있도록 해드릴 거고요.”' },
+            { k: 'say', t: '“전체적으로 알코올 소독 간단히 하고 빗질하는 염습 진행 도와드리겠습니다.”' },
+            { k: 'say', t: '“챙겨와 주신 간식이나 물품은 이쪽에 한꺼번에 올려주시면 제가 추모실에 예쁘게 정돈해 드리겠습니다.”' },
+            { k: 'say', t: '“여기서 제가 염습을 진행하는 동안 보호자님들께서는 담당 지도사님 안내를 따라 상담 먼저 진행하고 오시면 나중에 ○○이 또 만나보실 수 있도록 도와드리겠습니다.”' }
+          ],
+          branch: {
+            label: '업무 전환',
+            items: [
+              '보호자는 담당 지도사의 안내에 따라 상담실로 이동한다.',
+              '보조 지도사는 추모실 세팅 및 염습을 진행한다.'
+            ]
+          },
+          best: {
+            items: ['염습 과정과 보호자가 다시 아이를 만날 수 있다는 사실을 차분하게 안내한다.'],
+            why: '앞으로 일어날 일을 미리 알면 기다리는 시간이 견딜 만해진다.',
+            impression: '설명을 해주는 곳이라는 안정감.'
+          },
+          worst: {
+            items: [
+              '염습에 대한 설명 없이 상담실로 이동하라고만 안내하는 행동',
+              '보호자가 준비한 물품을 무심하게 받아두는 행동',
+              '보호자가 아이와 떨어지는 상황을 충분히 설명하지 않는 행동'
+            ],
+            why: '이유 없이 아이와 떨어지면 그 시간에 무슨 일이 생기는지 알 수 없어 불안이 커진다.',
+            feeling: '아이에게 지금 무슨 일이 일어나는지 모르는 답답함.',
+            fix: '염습 과정과 걸리는 시간, 다시 만나는 시점을 한 번에 짧게 안내한다.'
+          },
+          impact: [
+            '보호자는 아이와 떨어져 있는 동안 어떤 과정이 진행되는지 알 수 없어 불안함을 느낄 수 있다.'
+          ]
+        }
+      ]
+    },
+
+    {
+      no: '02',
+      title: '염습 및 장례 준비',
+      steps: [
+        {
+          id: 's04',
+          title: '추모실 세팅 및 1차 염습',
+          tasksOrdered: true,
+          tasks: [
+            '보호자가 가져온 간식과 물품을 먼저 추모실에 예쁘게 세팅한다.',
+            '염습실로 돌아와 아이의 염습을 시작한다.',
+            '상담지를 확인하며 필요한 추가 업무를 진행한다.',
+            '발도장 등 상담지에 기재된 진행 사항을 확인한다.'
+          ],
+          cautions: [
+            { kind: 'critical', label: '필수 주의사항', text: '아이를 염습실에 두고 나올 때에는 반드시 염습실 문을 닫고 이동한다.', emphasis: true }
+          ],
+          best: {
+            items: [
+              '보호자가 가져온 물품의 의미를 생각하며 정성스럽게 배치한다.',
+              '염습실에서 나올 때 문을 반드시 닫는다.',
+              '상담지를 확인하여 추가 진행 사항을 누락하지 않는다.'
+            ],
+            why: '물품은 보호자가 직접 고른 마지막 선물이라 배치 방식에 마음이 담긴다.',
+            impression: '우리가 챙긴 것까지 기억해 준다는 고마움.'
+          },
+          worst: {
+            items: [
+              '보호자가 가져온 간식과 물품을 성의 없이 배치하는 행동',
+              '염습실 문을 열어둔 채 자리를 비우는 행동',
+              '상담지를 확인하지 않고 염습 업무를 마무리하는 행동',
+              '발도장 등 요청 사항을 누락하는 행동'
+            ],
+            why: '서두른 자국은 나중에 보호자의 눈에 그대로 남는다.',
+            feeling: '내가 정성껏 준비한 것을 가볍게 여겼다는 서운함.',
+            fix: '물품을 하나씩 꺼내 위치를 정하고, 나갈 때 문이 닫혔는지 눈으로 확인한다.'
+          },
+          impact: [
+            '보호자가 소중하게 준비한 물품과 추억이 충분히 존중받지 못하거나 요청한 장례 절차가 누락될 수 있다.'
+          ]
+        },
+        {
+          id: 's05',
+          title: '장례용품 세팅 및 염습 참관 안내',
+          tasks: [
+            '담당 지도사가 상담을 마치고 나오면 보호자가 선택한 장례용품 세팅을 함께 보조한다.',
+            '용품 세팅이 끝나면 보조 지도사가 보호자에게 가서 염습 참관을 안내한다.'
+          ],
+          flow: [
+            { k: 'say', t: '“보호자님, ○○이 염습 참관을 위해 염습실로 모시겠습니다.”' }
+          ],
+          best: {
+            items: ['담당 지도사와 상담 내용을 확인한 후 정확한 장례용품을 준비하고 모든 세팅이 완료되었는지 확인한다.'],
+            why: '상담에서 정한 구성이 그대로 준비되어야 보호자가 선택한 장례가 지켜진다.',
+            impression: '선택한 그대로 준비되어 있다는 믿음.'
+          },
+          worst: {
+            items: [
+              '상담 내용을 확인하지 않고 임의로 용품을 준비하는 행동',
+              '용품 세팅이 완료되지 않았는데 보호자를 먼저 모시는 행동',
+              '보호자 앞에서 준비되지 않은 물품을 급하게 찾는 행동'
+            ],
+            why: '준비되지 않은 채 보호자를 모시면 장례가 어수선해 보이고, 선택한 구성에 대한 신뢰가 떨어진다.',
+            feeling: '장례가 대충 진행되고 있다는 불안.',
+            fix: '상담지와 용품 목록을 나란히 놓고 하나씩 확인한 뒤에 보호자를 모신다.'
+          },
+          impact: [
+            '장례가 충분히 준비되지 않았다는 인상을 줄 수 있으며 보호자가 선택한 장례 구성에 대한 신뢰가 떨어질 수 있다.'
+          ]
+        },
+        {
+          id: 's06',
+          title: '보호자 염습 참관',
+          goal: ['보호자가 아이의 편안해진 모습을 확인하고 마지막 염습 과정에 직접 참여할 수 있도록 돕는다.'],
+          flow: [
+            { k: 'h', t: '01. 아이 가까이로 안내' },
+            { k: 'say', t: '“보호자님, 우리 ○○이 가까이로 서주시겠습니다.”' },
+            { k: 'h', t: '02. 사후경직 완화 상태 확인' },
+            { k: 'do', t: '아이를 한 번 쓰다듬고 뻣뻣해졌던 다리가 부드럽게 풀린 것을 보호자에게 확인시켜 드린다.' },
+            { k: 'say', t: '“보호자님, 우리 ○○이의 굳어있던 몸이 부드럽게 다 풀렸습니다. ○○이가 한결 편안해진 모습이 된 것 같아요. 꼭 자는 모습 같죠.”' },
+            { k: 'caution', ref: 0 },
+            { k: 'h', t: '03. 보호자와 함께하는 마무리 염습' },
+            { k: 'say', t: '“현재 ○○이는 1차적으로 염습도 깨끗하게 마친 상태입니다. 다만 우리 ○○이는 보호자님들의 손길을 가장 좋아할 테니 보호자님들께서도 마지막 마무리를 저랑 함께 도와드릴 예정입니다.”' },
+            { k: 'do', t: '보호자에게 알코올 솜을 공손하게 쥐어드린다.' },
+            { k: 'say', t: '“이건 알코올 솜입니다. 우리 ○○이가 가벼운 발걸음으로 무지개다리를 건널 수 있도록 발 한 번씩 닦아주셔도 좋고, 전체적으로 부드럽게 쓰다듬어 주듯이 닦아보셔도 좋습니다.”' },
+            { k: 'do', t: '보호자가 아이를 닦아주는 동안 기다린다.' },
+            { k: 'do', t: '닦는 것이 끝나는 듯하면 다음과 같이 안내한다.' },
+            { k: 'say', t: '“닦아주신 알코올 솜은 제게 전달 부탁드립니다.”' },
+            { k: 'do', t: '보호자에게 사용한 알코올 솜을 전달받아 조심스럽게 버린다.' }
+          ],
+          cautions: [
+            { kind: 'warn', label: '주의', text: '실제 아이의 상태에 맞춰 멘트를 사용한다. 경직이 충분히 완화되지 않은 경우 모두 풀렸다고 안내하지 않는다.' }
+          ],
+          best: {
+            items: [
+              '아이의 편안해진 모습을 직접 확인시켜 드린다.',
+              '보호자가 자신의 손길로 마지막 염습을 마무리할 수 있도록 충분히 기다린다.',
+              '보호자의 표정과 감정 상태를 세심하게 살핀다.'
+            ],
+            why: '보호자가 직접 손길을 더할 때 작별이 보호자 자신의 것으로 남는다.',
+            impression: '마지막으로 무언가 해줄 수 있었다는 위로.'
+          },
+          worst: {
+            items: [
+              '아이의 상태와 관계없이 정해진 멘트만 기계적으로 반복하는 행동',
+              '보호자가 아이를 닦고 있는데 재촉하는 행동',
+              '보호자가 충분히 참여하기 전에 알코올 솜을 회수하는 행동',
+              '보호자가 원하지 않는데 염습 참여를 강요하는 행동'
+            ],
+            why: '정해진 멘트를 상태와 무관하게 반복하면 위로가 형식이 된다.',
+            feeling: '내 아이의 상태를 보지 않는다는 소외감.',
+            fix: '아이의 상태를 먼저 확인하고, 그 상태에 맞는 말로 바꿔 전한다.'
+          },
+          impact: [
+            '보호자는 아이에게 마지막으로 해줄 수 있는 소중한 행동을 충분히 하지 못했다는 아쉬움을 느낄 수 있다.'
+          ]
+        },
+        {
+          id: 's07',
+          title: '마지막 포옹 안내',
+          flow: [
+            { k: 'say', t: '“보호자님, 이제 옆을 보시면 우리 ○○이가 편안히 누울 공간이 준비되어 있습니다.”' },
+            { k: 'do', t: '이때 보호자가 선택한 받침대, 관, 요람 등을 안내한다.' },
+            { k: 'say', t: '“우리 아이를 눕히고 추모실로 데려간 이후부터는 우리 아이가 편히 쉴 수 있도록 최대한 예우를 갖춰 인사 나누실 거기에 최소한 쓰다듬는 인사만 나누실 예정입니다.”' },
+            { k: 'say', t: '“그래서 염습실에서는 눕히기 전 마지막으로 품에 안아보시며 우리 ○○이에게 가족분들의 온기 한 번씩 전해주시면 좋을 것 같습니다.”' },
+            { k: 'say', t: '“○○이 한 번 안아보시길 원하실까요?”' }
+          ],
+          guidance: {
+            label: '행동 지침',
+            items: ['보호자가 아이를 안아보고 인사를 나눌 수 있도록 기다린다.']
+          },
+          best: {
+            items: ['보호자가 아이를 품에 안고 충분히 온기를 전할 수 있도록 기다리며 보호자의 표정과 행동을 살핀다.'],
+            why: '다시 오지 않는 순간이므로 기다림 자체가 배웅이 된다.',
+            impression: '충분히 인사했다는 마음.'
+          },
+          worst: {
+            items: [
+              '보호자가 아이를 안고 있는 중간에 손을 내밀며 아이를 돌려달라고 재촉하는 행동',
+              '다음 장례 일정이나 업무 시간을 언급하며 서두르는 행동',
+              '보호자가 아이를 안아보기를 원하지 않는데 강요하는 행동'
+            ],
+            why: '재촉은 마지막 인사를 서두르게 만든다.',
+            feeling: '제대로 안아보지 못했다는 아쉬움.',
+            fix: '다음 일정은 꺼내지 않고, 보호자가 먼저 아이를 내려놓을 때까지 기다린다.'
+          },
+          impact: [
+            '보호자에게는 평생 마지막으로 아이를 품에 안아보는 순간일 수 있다.',
+            '지도사의 업무 편의를 우선시하는 행동은 보호자에게 마지막 인사조차 충분히 하지 못했다는 아쉬움을 남길 수 있다.'
+          ]
+        },
+        {
+          id: 's08',
+          title: '수의 선택 여부에 따른 털 보관 안내',
+          cases: [
+            {
+              no: 'CASE 01',
+              title: '수의를 선택한 경우',
+              lines: ['아이에게 수의를 입히기 전에 털 보관 의사를 확인한다.'],
+              flow: [
+                { k: 'say', t: '“보호자님, 아이 옷을 입히기 전에 혹시 털을 조금 잘라서 보관하시길 원하시면 여기서 잘라드리고 있습니다. 털을 조금 잘라드릴까요?”' }
+              ]
+            },
+            {
+              no: 'CASE 02',
+              title: '수의를 선택하지 않은 경우',
+              lines: ['염습실에서는 털 보관 안내를 진행하지 않고 추모실에서 안내한다.']
+            }
+          ],
+          best: {
+            items: ['수의 선택 여부를 정확히 확인하고 상황에 맞는 시점에 털 보관 의사를 확인한다.'],
+            why: '털은 남길 수 있는 몇 안 되는 추억이라 시점을 놓치면 되돌릴 수 없다.',
+            impression: '생각하지 못한 것까지 챙겨준다는 고마움.'
+          },
+          worst: {
+            items: [
+              '수의를 먼저 입힌 후 털 보관 여부를 확인하는 행동',
+              '보호자의 의사를 확인하지 않고 임의로 털을 자르는 행동',
+              '털 보관 안내를 누락하는 행동'
+            ],
+            why: '옷을 입힌 뒤에는 자를 수 없어 기회가 사라진다.',
+            feeling: '남길 수 있었는데 놓쳤다는 아쉬움.',
+            fix: '염습 전에 수의 선택 여부를 확인해, 입히기 전에 안내할지 추모실에서 안내할지 시점을 정한다.'
+          },
+          impact: [
+            '보호자가 아이의 털을 추억으로 남길 수 있는 기회를 놓치거나 원하지 않는 행동이 이루어질 수 있다.'
+          ],
+          checks: ['수의 선택 여부에 따라 털 보관 안내 시점이 다르므로 반드시 구분하여 진행한다.']
+        }
+      ]
+    },
+
+    {
+      no: '03',
+      title: '추모 및 담당 지도사 인계',
+      steps: [
+        {
+          id: 's09',
+          title: '추모실 이동 및 담당 지도사 인계',
+          flow: [
+            { k: 'say', t: '“보호자님, 이제 우리 아이를 편안히 눕혀 추모실로 모셔가겠습니다. 보호자님들께서는 아까 계셨던 추모실로 먼저 이동하여 우리 ○○이가 잘 들어올 수 있도록 문을 활짝 열고 잠시 대기 부탁드립니다.”' }
+          ],
+          guidance: {
+            label: '행동 지침',
+            ordered: true,
+            items: [
+              '아이를 조심스럽게 추모실로 이동한다.',
+              '아이를 추모단상에 조심스럽게 눕힌다.',
+              '아이의 용모를 손으로 한 번 더 단정하게 갖춰준다.',
+              '눈 감기기, 얼굴 털 가볍게 정리하기, 이불 단정히 만져주기 등을 진행한다.',
+              '정리가 끝나면 보조 지도사는 뒤로 물러난다.',
+              '담당 지도사가 앞으로 나와 추모 안내를 진행한다.'
+            ]
+          },
+          best: {
+            items: ['추모단상에 아이를 모신 후 용모와 이불 상태를 세심하게 정돈하고 자연스럽게 담당 지도사에게 인계한다.'],
+            why: '마지막 모습은 기억에 오래 남으므로, 인계 전 정돈이 마지막 인상을 바꾼다.',
+            impression: '끝까지 세심하다는 신뢰.'
+          },
+          worst: {
+            items: [
+              '아이를 추모단상에 눕힌 후 용모를 확인하지 않고 바로 물러나는 행동',
+              '이불이나 얼굴 털이 흐트러진 상태로 추모를 시작하는 행동',
+              '담당 지도사와 호흡이 맞지 않아 보호자 앞에서 우왕좌왕하는 행동'
+            ],
+            why: '호흡이 맞지 않으면 보호자 앞에서 장례가 흔들려 보인다.',
+            feeling: '장례가 어수선하게 진행된다는 불안.',
+            fix: '눈, 얼굴 털, 이불을 차례로 확인하고 담당 지도사와 눈을 맞춘 뒤 물러난다.'
+          },
+          impact: [
+            '보호자가 기억하게 될 아이의 마지막 모습에 영향을 미칠 수 있으며 장례 과정이 세심하게 진행되지 않는다는 인상을 줄 수 있다.'
+          ]
+        },
+        {
+          id: 's10',
+          title: '국화꽃 전달 학습',
+          role: 'observe',
+          notice: ['이 단계부터 STEP 12까지는 보조 지도사가 직접 수행하는 업무가 아니라 담당 지도사의 안내를 뒤에서 듣고 배우는 교육 과정이다.'],
+          flow: [
+            { k: 'do', t: '국화꽃 한 송이를 들고 보호자를 아이 가까이로 모신다.' },
+            { k: 'say', t: '“보호자님, ○○이 앞으로 가까이 모시겠습니다.”' },
+            { k: 'say', t: '“보호자님께서 꽃 직접 들어주시겠습니다.”' },
+            { k: 'do', t: '보호자에게 공손하게 국화꽃을 쥐어드린다.' },
+            { k: 'say', t: '“우리 ○○이가 보호자님을 만나 평생 동안 사랑도 많이 받고 마침내 편안한 모습으로 강아지별, 고양이별, 해씨별, 용궁으로 갈 준비도 전부 잘 마쳤습니다.”' },
+            { k: 'do', t: '아이의 종류에 따라 해당하는 표현을 사용한다.' },
+            { k: 'say', t: '“우리 ○○이 좋은 향기 맡으며 좋은 길로 잘 따라 걸으라고 꽃 한 송이 직접 ○○이의 품 안으로 안겨주십시오.”' },
+            { k: 'do', t: '보호자가 꽃을 안겨줄 수 있도록 아이의 앞다리를 조심스럽게 들어준다.' },
+            { k: 'say', t: '“잘해주셨습니다.”' }
+          ],
+          best: {
+            items: ['국화꽃의 의미를 충분히 전달하고 보호자가 직접 아이의 품에 꽃을 안겨줄 수 있도록 돕는다.'],
+            why: '꽃을 직접 안겨주는 행동이 의식을 보호자의 것으로 만든다.',
+            impression: '아이에게 무언가 해줄 수 있었다는 위로.'
+          },
+          worst: {
+            items: [
+              '별도의 의미 설명 없이 꽃만 건네는 행동',
+              '보호자가 직접 꽃을 안겨줄 기회를 주지 않는 행동',
+              '아이의 종류와 맞지 않는 멘트를 사용하는 행동'
+            ],
+            why: '의미 없이 건네면 의식이 형식적인 절차로만 남는다.',
+            feeling: '형식적으로 진행된다는 느낌.',
+            fix: '꽃의 의미를 한 문장으로 전하고, 앞다리를 받쳐 보호자가 직접 안길 수 있게 돕는다.'
+          },
+          impact: ['추모 의식의 의미가 충분히 전달되지 않고 형식적인 절차처럼 느껴질 수 있다.'],
+          learning: ['담당 지도사의 멘트, 꽃을 전달하는 자세, 아이의 앞다리를 들어주는 방법, 보호자를 기다리는 시간을 관찰한다.']
+        },
+        {
+          id: 's11',
+          title: '인연의 실 안내 학습',
+          role: 'observe',
+          flow: [
+            { k: 'say', t: '“여기 준비된 빨간 실은 인연의 실이라고 합니다.”' },
+            { k: 'say', t: '“우리 ○○이가 지금은 이렇게 먼저 떠나게 되지만 또 언제 어떻게든 우리 보호자님과 ○○이가 다시 좋은 인연으로 만났으면 좋겠습니다.”' },
+            { k: 'say', t: '“그 마음을 담아 이 실을 ○○이의 앞쪽 발목에 예쁘게 묶어주시겠습니다.”' },
+            { k: 'do', t: '보호자가 편하게 묶을 수 있도록 아이의 앞쪽 발목을 조심스럽게 들어준다.' },
+            { k: 'say', t: '“잘해주셨습니다.”' }
+          ],
+          best: {
+            items: ['인연의 실에 담긴 의미를 차분하게 전달하고 보호자가 직접 묶어줄 수 있도록 돕는다.'],
+            why: '인연의 실은 다시 만나자는 약속이라, 의미를 전할 때 그 말이 힘을 얻는다.',
+            impression: '아이와의 인연을 인정받는 느낌.'
+          },
+          worst: {
+            items: [
+              '인연의 실의 의미를 설명하지 않고 바로 묶으라고 안내하는 행동',
+              '보호자가 묶는 데 시간이 걸린다고 재촉하는 행동',
+              '보호자의 의사와 관계없이 의식 참여를 강요하는 행동'
+            ],
+            why: '설명 없이 묶으라고 하면 의미가 전달되지 않는다.',
+            feeling: '무슨 의식인지 모른 채 따라 하는 어색함.',
+            fix: '실의 이름과 의미를 먼저 말하고, 묶는 시간을 충분히 기다린다.'
+          },
+          impact: ['보호자와 아이의 인연을 기리는 의식이 단순한 장례 절차로 느껴질 수 있다.'],
+          learning: ['담당 지도사의 말투와 속도, 보호자의 감정을 살피는 방법, 아이를 조심스럽게 다루는 행동을 관찰한다.']
+        },
+        {
+          id: 's12',
+          title: '추모 시간 안내 학습',
+          role: 'observe',
+          flow: [
+            { k: 'say', t: '“이제 보호자님과 ○○이가 편히 인사 나누실 수 있도록 시간을 드릴 예정입니다.”' },
+            { k: 'say', t: '“그전에는 옆쪽에 있는 추모 시간 안내문 한 번 정독 부탁드립니다.”' },
+            { k: 'do', t: '추모 시간 안내문에는 털봉투, 편지 등에 관한 내용이 안내되어 있다.' },
+            { k: 'say', t: '“그럼 보호자님, 인사 편히 나누시고 저는 조금 이따 다시 모시러 오도록 하겠습니다. 감사합니다.”' }
+          ],
+          best: {
+            items: ['보호자가 추모 시간을 어떻게 보낼 수 있는지 충분히 안내하고 편안하게 인사할 수 있는 분위기를 조성한다.'],
+            why: '인사 방법을 알려주면 보호자가 그 시간을 온전히 쓸 수 있다.',
+            impression: '편히 인사할 수 있게 해줬다는 안도.'
+          },
+          worst: {
+            items: [
+              '추모 시간 안내문에 대한 설명을 누락하는 행동',
+              '보호자가 충분히 인사할 수 있도록 안내하지 않는 행동',
+              '담당 지도사가 보호자에게 안내하는 동안 보조 지도사가 다른 행동을 하거나 집중하지 않는 행동'
+            ],
+            why: '안내문을 건너뛰면 털봉투나 편지를 쓸 기회를 놓친다.',
+            feeling: '무엇을 해야 할지 모르는 막막함.',
+            fix: '안내문을 함께 보며 내용을 짚고, 돌아올 시간을 알려준 뒤 나온다.'
+          },
+          learning: ['담당 지도사의 응대 멘트뿐만 아니라 목소리 톤, 말하는 속도, 보호자를 대하는 태도, 아이를 대하는 행동을 함께 관찰한다.']
+        }
+      ]
+    },
+
+    {
+      no: '04',
+      title: '화장 준비 및 참관',
+      steps: [
+        {
+          id: 's13',
+          title: '화장로 사전 준비',
+          notice: ['담당 지도사의 추모 안내 멘트가 끝나면 보조 지도사는 다음 업무를 진행한다.'],
+          tasksOrdered: true,
+          tasks: [
+            '아이가 어느 화장로로 들어갈 예정인지 확인한다.',
+            '해당 화장로에 한지를 미리 깔아둔다.'
+          ],
+          best: {
+            items: ['사용 예정인 화장로를 정확히 확인하고 필요한 사전 준비를 진행한다.'],
+            why: '화장로를 잘못 준비하면 되돌리기 어렵기 때문에 확인이 먼저다.',
+            impression: '준비가 정확하다는 신뢰.'
+          },
+          worst: {
+            items: [
+              '사용할 화장로를 확인하지 않고 임의로 준비하는 행동',
+              '화장로 사전 준비를 누락하는 행동',
+              '기계 조작 교육을 받지 않은 상태에서 임의로 조작하는 행동'
+            ],
+            why: '확인 없이 준비하면 순서가 꼬여 장례 전체가 지연된다.',
+            feeling: '진행이 매끄럽지 않다는 불안.',
+            fix: '배정된 화장로를 담당 지도사에게 확인하고, 한지를 미리 깔아둔다.'
+          },
+          cautions: [
+            { kind: 'warn', label: '필수 주의사항', text: '화장로 기계 조작 방법은 별도의 선임 지도사 교육을 통해 숙지한다.' },
+            { kind: 'warn', label: '필수 주의사항', text: '교육받지 않은 기계 조작은 임의로 수행하지 않는다.' }
+          ]
+        },
+        {
+          id: 's14',
+          title: '추모 시간 종료 확인',
+          notice: ['추모 시간이 끝나면 담당 지도사 또는 보조 지도사가 보호자에게 찾아간다.'],
+          flow: [
+            { k: 'say', t: '“보호자님, 아이와 인사 시간은 충분히 나누셨을까요?”' },
+            { k: 'do', t: '보호자가 충분히 인사를 나누었다고 답하면 보조 지도사가 조심스럽게 추모실로 들어간다.' },
+            { k: 'do', t: '보호자를 추모단상 가까이로 모신다.' },
+            { k: 'say', t: '“보호자님, 우리 아이 가까이로 모시겠습니다.”' }
+          ],
+          best: {
+            items: ['보호자가 아이와 충분히 인사를 나누었는지 먼저 확인한 후 다음 절차를 안내한다.'],
+            why: '인사가 충분했는지 묻는 한마디가 시간에 쫓기는 느낌을 줄인다.',
+            impression: '우리 속도를 봐준다는 안도.'
+          },
+          worst: {
+            items: [
+              '“시간 다 됐습니다”라고 일방적으로 안내하는 행동',
+              '보호자의 답변을 기다리지 않고 아이를 데려가려는 행동',
+              '보호자의 감정 상태를 고려하지 않고 다음 절차를 재촉하는 행동'
+            ],
+            why: '“시간 다 됐습니다”는 보호자의 인사를 끊는 말이 된다.',
+            feeling: '쫓겨나는 듯한 서운함.',
+            fix: '먼저 여쭙고, 대답을 들은 뒤에 다음 절차를 안내한다.'
+          },
+          impact: [
+            '보호자는 장례가 정해진 시간에 맞춰 기계적으로 진행되고 있다는 인상을 받거나 마지막 인사가 충분하지 않았다고 느낄 수 있다.'
+          ]
+        },
+        {
+          id: 's15',
+          title: '무지개다리 도시락 안내',
+          flow: [
+            { k: 'say', t: '“여기 준비되어 있는 간식들은 우리 ○○이가 무지개다리 건너는 길에 도시락을 챙겨갈 수 있도록 함께 넣어드릴 예정입니다.”' },
+            { k: 'say', t: '“종이컵 채로 아이의 가까이에 직접 놓아주시면 되겠습니다.”' },
+            { k: 'do', t: '보호자가 간식을 아이 가까이에 놓을 때까지 기다린다.' },
+            { k: 'say', t: '“잘해주셨습니다.”' }
+          ],
+          best: {
+            items: ['보호자가 아이에게 마지막 도시락을 챙겨주는 의미를 느낄 수 있도록 충분히 설명하고 기다린다.'],
+            why: '도시락은 마지막으로 챙겨주는 마음이라, 설명이 있을 때 의미가 살아난다.',
+            impression: '길 떠나는 아이를 챙겼다는 위로.'
+          },
+          worst: {
+            items: [
+              '간식의 의미를 설명하지 않고 아이 옆에 놓으라고만 안내하는 행동',
+              '보호자가 직접 놓아줄 기회를 주지 않는 행동',
+              '함께 화장할 수 있는 물품인지 확인하지 않는 행동'
+            ],
+            why: '안전 기준을 확인하지 않으면 함께 화장할 수 없는 물품이 그대로 들어간다.',
+            feeling: '챙겨준 것이 제대로 전달되지 않을까 하는 걱정.',
+            fix: '간식의 의미를 한 문장으로 전하고, 안전 기준을 확인한 뒤 보호자가 직접 놓게 한다.'
+          },
+          checks: ['함께 화장할 수 있는 간식 및 물품인지는 지점의 화장로 안전 기준에 따라 확인한다.']
+        },
+        {
+          id: 's16',
+          title: '소지품 안내 및 화장 참관실 이동',
+          flow: [
+            { k: 'say', t: '“추모단상 위에 있는 ○○이의 물건들은 전부 귀가하실 때 저희가 챙겨드리겠습니다.”' },
+            { k: 'say', t: '“보호자님께서는 개인 소지품만 잘 챙기셔서 우리 ○○이의 뒤를 따라 참관실로 안내 도와드리겠습니다.”' }
+          ],
+          guidance: {
+            label: '행동 지침',
+            ordered: true,
+            items: [
+              '아이를 조심스럽게 안는다.',
+              '천천히 조용하게 참관실로 이동한다.',
+              '보호자의 걸음 속도에 맞춰 걷는다.'
+            ]
+          },
+          best: {
+            items: ['아이를 안정적으로 안고 보호자가 함께 따라올 수 있도록 천천히 이동한다.'],
+            why: '마지막으로 함께 걷는 길이라 속도가 곧 배려다.',
+            impression: '끝까지 함께 걸었다는 마음.'
+          },
+          worst: {
+            items: [
+              '보호자의 걸음 속도를 고려하지 않고 빠르게 이동하는 행동',
+              '보호자가 따라오고 있는지 확인하지 않는 행동',
+              '아이의 물품 처리에 대한 안내를 누락하는 행동',
+              '이동 중 불필요한 사적인 대화를 나누는 행동'
+            ],
+            why: '앞서 걷기만 하면 보호자는 절차를 따라가는 사람이 된다.',
+            feeling: '급하게 끌려가는 느낌.',
+            fix: '아이를 안고 보호자 옆에서 걷고, 아이의 물품 안내를 먼저 한다.'
+          },
+          impact: [
+            '보호자는 아이의 마지막 길에 함께하고 있다는 느낌보다 장례 절차를 따라가기 급급하다는 느낌을 받을 수 있다.'
+          ],
+          keyPoints: ['아이와 보호자가 함께 걸어가는 마지막 길이라는 사실을 항상 인지한다.']
+        },
+        {
+          id: 's17',
+          title: '화장 참관 및 화장로 실무 학습',
+          sections: [
+            {
+              label: '보호자 응대 멘트 학습',
+              lines: [
+                '화장로 앞에서 진행하는 보호자 응대 멘트는 선임 지도사들의 멘트를 듣고 배우며 학습한다.',
+                '단순히 멘트를 암기하는 것에 그치지 않고 보호자와 자연스럽게 라포를 형성할 수 있는 본인만의 응대 멘트를 구성할 수 있도록 한다.'
+              ]
+            },
+            {
+              label: '화장로 기계 조작',
+              lines: ['화장로 기계를 다루는 방법은 추후 별도의 실무 및 안전 교육을 통해 숙지한다.']
+            }
+          ],
+          best: {
+            items: [
+              '선임 지도사의 멘트와 행동을 집중하여 관찰한다.',
+              '보호자의 감정과 상황에 맞는 응대 방식을 학습한다.',
+              '모르는 업무는 선임 지도사에게 확인한다.'
+            ],
+            why: '화장로 앞은 감정이 가장 크게 오르는 자리라, 선배의 말투와 속도를 그대로 배우는 것이 가장 정확하다.',
+            impression: '배우는 사람이 곁에 있다는 안심.'
+          },
+          worst: {
+            items: [
+              '보호자의 상황과 관계없이 외운 멘트만 기계적으로 사용하는 행동',
+              '선임 지도사의 안내를 충분히 숙지하지 않은 채 임의로 응대하는 행동',
+              '별도의 교육 없이 화장로 기계를 조작하는 행동'
+            ],
+            why: '외운 멘트와 임의 조작은 되돌릴 수 없는 사고로 이어진다.',
+            feeling: '내 아이가 실습 대상이 된 것 같은 불안.',
+            fix: '모르는 것은 그 자리에서 묻고, 기계는 교육을 받은 뒤에 다룬다.'
+          },
+          cautions: [
+            { kind: 'warn', label: '필수 주의사항', text: '현재 제공하지 않은 화장로 기계 조작 방법이나 구체적인 화장 진행 멘트는 임의로 작성하지 않는다.' }
+          ]
+        }
+      ]
+    },
+
+    {
+      no: '05',
+      title: '화장 이후 및 장례 마무리',
+      pending: true,
+      pendingTitle: '교육 내용 준비 중',
+      pendingLines: [
+        '추후 화장 진행 중 업무, 화장 종료 이후 업무 및 장례 마무리 업무를 추가할 예정입니다.'
+      ]
+    }
+  ]
+};
+
+/* ============================================================
+   APP — 화면은 모두 TRAINING_DATA에서 자동 생성됩니다.
+   (이 아래 코드는 UI 로직입니다. 교육 내용은 위 TRAINING_DATA만 수정하세요.)
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var D = window.TRAINING_DATA;
+  var M = D.meta;
+
+  /* ---------- 01. 아이콘 ---------- */
+  var IC = {
+    paw: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7" cy="8.4" rx="2" ry="2.7"/><ellipse cx="12" cy="6.5" rx="2" ry="2.9"/><ellipse cx="17" cy="8.4" rx="2" ry="2.7"/><path d="M12 12c3.3 0 5.9 1.9 5.9 4.3 0 1.9-1.8 3-3.9 2.5-1.3-.3-2.7-.3-4 0-2.1.5-3.9-.6-3.9-2.5C6.1 13.9 8.7 12 12 12z"/></svg>',
+    home: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.8V19a1 1 0 0 0 1 1h3.5v-4.6h3V20H17a1 1 0 0 0 1-1V9.8"/></svg>',
+    list: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.6" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    search: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4 4"/></svg>',
+    x: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    left: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>',
+    right: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>',
+    down: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    check: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>',
+    alert: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5 3.3 19.2h17.4L12 4.5Z"/><path d="M12 9.6v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg>',
+    shield: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6.2v5.3c0 4.2 2.8 7.6 7 9 4.2-1.4 7-4.8 7-9V6.2L12 3.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>',
+    target: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></svg>',
+    clip: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5h6a1.5 1.5 0 0 1 1.5 1.5v14L12 17l-4.5 3V6A1.5 1.5 0 0 1 9 4.5Z"/></svg>',
+    quote: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15v9h-8l-4 3.5v-3.5h-3v-9Z"/></svg>',
+    user: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.5 19.5c.6-3.2 3.3-5 6.5-5s5.9 1.8 6.5 5"/></svg>',
+    heart: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19s-7-4.3-7-8.7A3.8 3.8 0 0 1 12 7.6 3.8 3.8 0 0 1 19 10.3C19 14.7 12 19 12 19Z"/></svg>',
+    book: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.2c2.4-.8 5-.8 7.5.6 2.5-1.4 5.1-1.4 7.5-.6v12.4c-2.4-.8-5-.8-7.5.6-2.5-1.4-5.1-1.4-7.5-.6V5.2Z"/><path d="M12 5.8v12.4"/></svg>',
+    reset: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 12a7.2 7.2 0 1 0 2.6-5.6"/><path d="M4.5 4.8v4.4h4.4"/></svg>',
+    spark: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v4M12 16v4M4 12h4M16 12h4M6.5 6.5l2.4 2.4M15.1 15.1l2.4 2.4M17.5 6.5l-2.4 2.4M8.9 15.1 6.5 17.5"/></svg>',
+    flag: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V4.5h8l-1 2.5 1 2.5H6"/><path d="M6 9.5h9"/></svg>'
+  };
+
+  /* ---------- 02. 저장 (이 브라우저에만) ---------- */
+  var P = 'fp.basic-training.';
+  function lsGet(k) { try { return window.localStorage.getItem(P + k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(P + k, String(v)); } catch (e) { } }
+  function lsDel(k) { try { window.localStorage.removeItem(P + k); } catch (e) { } }
+  function readSeen() {
+    var raw = lsGet('seen'), a;
+    try { a = JSON.parse(raw || '[]'); } catch (e) { a = []; }
+    if (!Array.isArray(a)) a = [];
+    return a;
+  }
+  function writeSeen(a) { lsSet('seen', JSON.stringify(a)); }
+  function markSeen(id) {
+    var a = readSeen();
+    if (a.indexOf(id) < 0) { a.push(id); writeSeen(a); }
+    lsSet('last', id);
+  }
+  function resetRecords() { lsDel('seen'); lsDel('last'); }
+
+  /* ---------- 03. 모델 ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function flat() {
+    var out = [];
+    D.categories.forEach(function (cat) {
+      (cat.steps || []).forEach(function (st) {
+        out.push({ no: out.length + 1, cat: cat, step: st });
+      });
+    });
+    return out;
+  }
+  var FLAT = flat();
+  var TOTAL = FLAT.length;
+  function byId(id) { for (var i = 0; i < FLAT.length; i++) if (FLAT[i].step.id === id) return FLAT[i]; return null; }
+  function seenCount() {
+    var seen = readSeen(), n = 0;
+    FLAT.forEach(function (it) { if (seen.indexOf(it.step.id) >= 0) n++; });
+    return n;
+  }
+  function allSeen() { return seenCount() === TOTAL; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function catProgress(cat) {
+    var seen = readSeen(), n = 0;
+    (cat.steps || []).forEach(function (st) { if (seen.indexOf(st.id) >= 0) n++; });
+    return { seen: n, total: (cat.steps || []).length };
+  }
+
+  /* ---------- 04. 상태 · 라우팅 ---------- */
+  var S = { view: 'home', idx: 0, q: '', tab: 'best', confirm: false, openWorst: null };
+  var app = document.getElementById('app');
+  var modalRoot = document.getElementById('modal-root');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  var lastFocus = null;
+
+  function hashFor(v, i) {
+    if (v === 'step') return '#/step/' + (i + 1);
+    return '#/' + v;
+  }
+  function parseHash() {
+    var h = (location.hash || '').replace(/^#\/?/, ''), p = h.split('/');
+    var v = (p[0] || 'home').toLowerCase();
+    var i = parseInt(p[1] || '1', 10) - 1;
+    if (isNaN(i) || i < 0) i = 0;
+    if (['home', 'toc', 'step', 'complete', 'cautions', 'worst'].indexOf(v) < 0) v = 'home';
+    return { v: v, i: i };
+  }
+  function pushView(v, i, noScroll) {
+    i = i || 0;
+    var h = hashFor(v, i);
+    try {
+      if (location.hash !== h) window.history.pushState({ v: v, i: i }, '', h);
+      else window.history.replaceState({ v: v, i: i }, '', h);
+    } catch (e) { }
+    applyView(v, i, noScroll);
+  }
+  function replaceView(v, i) {
+    i = i || 0;
+    try { window.history.replaceState({ v: v, i: i }, '', hashFor(v, i)); } catch (e) { }
+    applyView(v, i, true);
+  }
+  function applyView(v, i, noScroll) {
+    if (v === 'step') {
+      i = Math.max(0, Math.min(TOTAL - 1, i || 0));
+      S.idx = i;
+      markSeen(FLAT[i].step.id);
+    }
+    S.view = v;
+    S.q = '';
+    S.tab = 'best';
+    S.openWorst = null;
+    render();
+    if (!noScroll) window.scrollTo(0, 0);
+  }
+  window.addEventListener('popstate', function (e) {
+    var st = e.state || parseHash();
+    var v = st.v || 'home';
+    var i = typeof st.i === 'number' ? st.i : 0;
+    if (v === 'step') {
+      i = Math.max(0, Math.min(TOTAL - 1, i));
+      S.idx = i;
+      markSeen(FLAT[i].step.id);
+    }
+    S.view = v; S.q = ''; S.tab = 'best'; S.openWorst = null;
+    render();
+    window.scrollTo(0, 0);
+  });
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2600);
+  }
+
+  /* ---------- 05. 검색 인덱스 ---------- */
+  function pushField(arr, k, v) { if (v && String(v).trim()) arr.push({ k: k, t: String(v) }); }
+  function indexOfStep(it) {
+    var st = it.step, out = [];
+    pushField(out, '카테고리', it.cat.title);
+    pushField(out, 'STEP 제목', st.title);
+    (st.notice || []).forEach(function (t) { pushField(out, '단계 안내', t); });
+    (st.sections || []).forEach(function (s) { (s.lines || []).forEach(function (t) { pushField(out, s.label || '학습 안내', t); }); });
+    (st.goal || []).forEach(function (t) { pushField(out, '교육 목표', t); });
+    (st.tasks || []).forEach(function (t) { pushField(out, '수행 업무', t); });
+    (st.flow || []).forEach(function (f) {
+      if (f.k === 'say') pushField(out, '보호자 응대 멘트', f.t);
+      else if (f.k === 'do') pushField(out, '행동 지침', f.t);
+      else if (f.k === 'h') pushField(out, '단계 흐름', f.t);
+      else if (f.k === 'caution' && st.cautions && st.cautions[f.ref]) pushField(out, '필수 주의사항', st.cautions[f.ref].text);
+    });
+    if (st.guidance) (st.guidance.items || []).forEach(function (t) { pushField(out, st.guidance.label || '행동 지침', t); });
+    if (st.branch) (st.branch.items || []).forEach(function (t) { pushField(out, st.branch.label || '업무 분기', t); });
+    (st.cases || []).forEach(function (c) {
+      (c.lines || []).forEach(function (t) { pushField(out, '상황 구분 · ' + c.title, t); });
+      (c.flow || []).forEach(function (f) { if (f.k === 'say') pushField(out, '보호자 응대 멘트 · ' + c.title, f.t); });
+    });
+    (st.best && st.best.items || []).forEach(function (t) { pushField(out, 'BEST 행동', t); });
+    (st.best && st.best.why ? [st.best.why] : []).forEach(function (t) { pushField(out, '교육용 보충 해설', t); });
+    (st.best && st.best.impression ? [st.best.impression] : []).forEach(function (t) { pushField(out, '교육용 보충 해설', t); });
+    (st.worst && st.worst.items || []).forEach(function (t) { pushField(out, 'WORST 행동', t); });
+    (st.worst && st.worst.why ? [st.worst.why] : []).forEach(function (t) { pushField(out, '교육용 보충 해설', t); });
+    (st.worst && st.worst.feeling ? [st.worst.feeling] : []).forEach(function (t) { pushField(out, '교육용 보충 해설', t); });
+    (st.worst && st.worst.fix ? [st.worst.fix] : []).forEach(function (t) { pushField(out, '교육용 보충 해설', t); });
+    (st.impact || []).forEach(function (t) { pushField(out, '보호자에게 미치는 영향', t); });
+    (st.cautions || []).forEach(function (c) { pushField(out, '필수 주의사항', c.text); });
+    (st.checks || []).forEach(function (t) { pushField(out, '필수 확인 사항', t); });
+    (st.keyPoints || []).forEach(function (t) { pushField(out, '핵심 교육 포인트', t); });
+    (st.learning || []).forEach(function (t) { pushField(out, '학습 사항', t); });
+    return out;
+  }
+  var INDEX = null;
+  function getIndex() {
+    if (!INDEX) {
+      INDEX = FLAT.map(function (it) { return { it: it, fields: indexOfStep(it), all: '' }; });
+      INDEX.forEach(function (e) { e.all = e.fields.map(function (f) { return f.t; }).join(' ').toLowerCase(); });
+    }
+    return INDEX;
+  }
+  function boundaryHits(text, tok) {
+    var i = 0, n = 0;
+    while ((i = text.indexOf(tok, i)) >= 0) {
+      var prev = i === 0 ? '' : text.charAt(i - 1);
+      if (!/[가-힣A-Za-z0-9]/.test(prev)) n++;
+      i += tok.length;
+    }
+    return n;
+  }
+  function fieldHit(fields, tokens, strict) {
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i], low = f.t.toLowerCase();
+      for (var j = 0; j < tokens.length; j++) {
+        var has = strict ? boundaryHits(low, tokens[j]) > 0 : low.indexOf(tokens[j]) >= 0;
+        if (has) return f;
+      }
+    }
+    return null;
+  }
+  function fieldHitAll(fields, tokens, strict) {
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i], low = f.t.toLowerCase(), all = true;
+      for (var j = 0; j < tokens.length; j++) {
+        var has = strict ? boundaryHits(low, tokens[j]) > 0 : low.indexOf(tokens[j]) >= 0;
+        if (!has) { all = false; break; }
+      }
+      if (all) return f;
+    }
+    return null;
+  }
+  function search(q) {
+    var tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!tokens.length) return [];
+    var entries = getIndex();
+    function run(strict) {
+      return entries.filter(function (e) {
+        return tokens.every(function (t) {
+          return strict ? boundaryHits(e.all, t) > 0 : e.all.indexOf(t) >= 0;
+        });
+      });
+    }
+    var hits = run(true), strict = true;
+    if (!hits.length) { hits = run(false); strict = false; }
+    return hits.map(function (e) {
+      // 제목·카테고리보다 실제 내용(멘트·지침·주의사항 등)에서 찾은 부분을 먼저 보여줍니다.
+      var body = e.fields.filter(function (f) { return f.k !== 'STEP 제목' && f.k !== '카테고리'; });
+      var hit = fieldHitAll(body, tokens, strict) || fieldHit(body, tokens, strict) ||
+                fieldHitAll(e.fields, tokens, strict) || fieldHit(e.fields, tokens, strict) ||
+                e.fields[1] || e.fields[0];
+      return { it: e.it, hit: hit };
+    });
+  }
+  function snippet(text, tokens) {
+    var low = text.toLowerCase(), pos = -1;
+    tokens.forEach(function (t) {
+      var p = low.indexOf(t);
+      if (p >= 0 && (pos < 0 || p < pos)) pos = p;
+    });
+    if (pos < 0) pos = 0;
+    var start = Math.max(0, pos - 24), end = Math.min(text.length, pos + 62);
+    var s = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+    var out = esc(s);
+    tokens.forEach(function (t) {
+      if (!t) return;
+      var safe = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      out = out.replace(new RegExp('(' + safe + ')', 'gi'), '<mark>$1</mark>');
+    });
+    return out;
+  }
+
+  /* ---------- 06. 공통 조각 ---------- */
+  function topbar(opts) {
+    opts = opts || {};
+    var seen = seenCount();
+    var listLabel = '목차';
+    return '' +
+      '<header class="topbar"><div class="wrap topbar-in">' +
+        '<button class="brand" data-act="go-home" aria-label="메인 화면으로 이동">' +
+          IC.paw +
+          '<span class="brand-t"><span class="brand-en">FOUR PAWS</span><span class="brand-ko">' + esc(M.course) + '</span></span>' +
+        '</button>' +
+        '<div class="topbar-acts">' +
+          '<button class="tbtn" data-act="go-home" aria-label="홈" title="홈">' + IC.home + '</button>' +
+          '<button class="tbtn wide" data-act="go-toc" aria-label="전체 교육 목차" title="전체 교육 목차">' + IC.list + '<span class="lb">' + listLabel + '</span></button>' +
+        '</div>' +
+      '</div></header>';
+  }
+  function footHome() {
+    return '' +
+      '<footer class="foot">' +
+        '포포즈 경산점 보조 지도사 기초 교육용 자료 · 사내 교육 기준' +
+        '<br>학습 기록은 이 브라우저에만 저장되며 다른 기기와 연동되지 않습니다.' +
+        '<span class="en">' + esc(M.footerEn) + '</span>' +
+        '<button class="btn ghost sm mini" data-act="ask-reset">' + IC.reset + ' 학습 기록 초기화</button>' +
+      '</footer>';
+  }
+  function cardHead(icon, title, count) {
+    return '<div class="card-h"><span class="ci">' + icon + '</span><span class="ct">' + title + '</span>' +
+      (count != null ? '<span class="cnt mono">' + count + '</span>' : '') + '</div>';
+  }
+  function listHTML(items, ordered) {
+    return '<ul class="list' + (ordered ? ' ol' : '') + '">' + items.map(function (t) {
+      return '<li>' + esc(t) + '</li>';
+    }).join('') + '</ul>';
+  }
+  function pipsHTML(cur) {
+    var seen = readSeen(), out = '';
+    for (var i = 0; i < TOTAL; i++) {
+      var cls = (i === cur) ? 'cur' : (seen.indexOf(FLAT[i].step.id) >= 0 ? 'seen' : '');
+      out += '<i class="' + cls + '"></i>';
+    }
+    return '<div class="pips" aria-hidden="true">' + out + '</div>';
+  }
+
+  /* ---------- 07. 화면: 메인 ---------- */
+  function homeHTML() {
+    var seen = seenCount();
+    var lastId = lsGet('last'), lastIt = lastId ? byId(lastId) : null;
+    var segs = '';
+    for (var i = 0; i < TOTAL; i++) segs += '<i class="' + (readSeen().indexOf(FLAT[i].step.id) >= 0 ? 'on' : '') + '"></i>';
+
+    var resume = '';
+    if (lastIt) {
+      resume = '' +
+        '<button class="resume" data-act="resume">' +
+          '<span class="ri">' + IC.book + '</span>' +
+          '<span class="rm"><b>이어서 학습하기</b><span>STEP ' + pad(lastIt.no) + ' · ' + esc(lastIt.step.title) + '</span></span>' +
+          '<span class="go">계속 →</span>' +
+        '</button>';
+    }
+
+    var cats = D.categories.map(function (c) {
+      var n = (c.steps || []).length;
+      return '<div class="rule">' +
+        '<span class="n mono">' + esc(c.no) + '</span>' +
+        '<span class="t"><b>' + esc(c.title) + '</b>' + (c.pending ? '준비 중' : n + '단계') + '</span>' +
+        '</div>';
+    }).join('');
+
+    return topbar() +
+      '<main class="screen">' +
+        '<section class="hero">' +
+          '<div class="kicker"><span class="krule"></span>기초 실무 교육 · ' + TOTAL + '단계</div>' +
+          '<h1 class="display">보조 지도사 기초 교육<em>매뉴얼</em></h1>' +
+          '<p class="slogan">' + esc(M.slogan) + '</p>' +
+          '<div class="intro">' + esc(M.intro) + '</div>' +
+          resume +
+          '<div class="stats">' +
+            '<div class="stat"><span class="k">전체 교육 단계</span><span class="v">' + TOTAL + '<small>단계</small></span></div>' +
+            '<div class="stat"><span class="k">열람한 단계</span><span class="v">' + seen + '<small>/ ' + TOTAL + '</small></span><div class="seg">' + segs + '</div></div>' +
+          '</div>' +
+          '<div class="cta">' +
+            '<button class="btn" data-act="start">' + IC.book + ' 교육 시작하기</button>' +
+            '<button class="btn ghost" data-act="go-toc">' + IC.list + ' 전체 교육 목차 보기</button>' +
+          '</div>' +
+          '<p class="note-line">총 ' + TOTAL + '단계 · CATEGORY 01~04 · CATEGORY 05 준비 중</p>' +
+        '</section>' +
+        '<section class="block">' +
+          '<div class="block-h"><h2>교육 구성</h2><span>장례 진행 순서</span></div>' +
+          '<div class="rules">' + cats + '</div>' +
+        '</section>' +
+        '<section class="block">' +
+          '<div class="block-h"><h2>학습 방법</h2></div>' +
+          '<div class="rules">' +
+            '<div class="rule"><span class="n mono">01</span><span class="t"><b>한 화면에 한 단계</b>다음·이전 버튼으로 순서대로 학습합니다</span></div>' +
+            '<div class="rule"><span class="n mono">02</span><span class="t"><b>멘트는 원문 그대로</b>보호자 응대 멘트를 그대로 익힙니다</span></div>' +
+            '<div class="rule"><span class="n mono">03</span><span class="t"><b>BEST · WORST</b>행동을 비교하며 태도를 익힙니다</span></div>' +
+          '</div>' +
+        '</section>' +
+        footHome() +
+      '</main>';
+  }
+
+  /* ---------- 08. 화면: 목차 ---------- */
+  function tocBody() {
+    var seen = seenCount();
+    var body;
+    if (S.q.trim()) {
+      var res = search(S.q);
+      var tokens = S.q.toLowerCase().split(/\s+/).filter(Boolean);
+      body = '<p class="searchmeta"><b>' + res.length + '개</b> 단계에서 찾았습니다 · “' + esc(S.q.trim()) + '”</p>' +
+        (res.length
+          ? '<div class="results">' + res.map(function (r) {
+            return '<button class="rhit" data-act="open-step" data-arg="' + r.it.no + '">' +
+              '<span class="rno">STEP ' + pad(r.it.no) + '</span>' +
+              '<span class="rt">' + esc(r.it.step.title) + '</span>' +
+              '<span class="rcat">CATEGORY ' + esc(r.it.cat.no) + ' · ' + esc(r.it.cat.title) + '</span>' +
+              '<span class="rsn"><span class="rk">' + esc(r.hit.k) + '</span><span>' + snippet(r.hit.t, tokens) + '</span></span>' +
+              '</button>';
+          }).join('') + '</div>'
+          : '<div class="card" style="margin-top:12px"><p>검색 결과가 없습니다. 다른 단어로 찾아보세요. 예: 털, 발도장, 사후경직, 국화꽃, 염습실 문</p></div>');
+    } else {
+      body = D.categories.map(function (cat) {
+        if (cat.pending) {
+          return '<section class="cat"><div class="cat-h">' +
+            '<span class="cno mono">CATEGORY ' + esc(cat.no) + '</span>' +
+            '<h2>' + esc(cat.title) + '</h2>' +
+            '<span class="cmeta">준비 중</span></div>' +
+            '<div class="pendingcard"><span class="pi">🕯️</span><div>' +
+            '<b>' + esc(cat.pendingTitle || '교육 내용 준비 중') + '</b>' +
+            '<p>' + esc((cat.pendingLines || []).join(' ')) + '</p>' +
+            '</div></div></section>';
+        }
+        var p = catProgress(cat);
+        var steps = (cat.steps || []).map(function (st) {
+          var it = byId(st.id), isSeen = readSeen().indexOf(st.id) >= 0;
+          var badges = (isSeen ? '<span class="badge seen">열람</span>' : '<span class="badge">미열람</span>');
+          if (st.role === 'observe') badges += '<span class="badge observe">관찰 학습</span>';
+          return '<button class="stepbtn' + (isSeen ? ' visited' : '') + '" data-act="open-step" data-arg="' + it.no + '">' +
+            '<span class="sn">' + pad(it.no) + '</span>' +
+            '<span class="sm"><span class="stt">' + esc(st.title) + '</span><span class="smeta">' + badges + '</span></span>' +
+            '<span class="chev">' + IC.right + '</span>' +
+            '</button>';
+        }).join('');
+        return '<section class="cat"><div class="cat-h">' +
+          '<span class="cno mono">CATEGORY ' + esc(cat.no) + '</span>' +
+          '<h2>' + esc(cat.title) + '</h2>' +
+          '<span class="cmeta">' + p.seen + '/' + p.total + '</span></div>' +
+          '<div class="steps">' + steps + '</div></section>';
+      }).join('');
+    }
+    return body;
+  }
+
+  function tocHTML() {
+    var seen = seenCount();
+    var completeBtn = allSeen()
+      ? '<div class="cta"><button class="btn soft" data-act="go-complete">' + IC.check + ' 교육 완료 화면 보기</button></div>'
+      : '';
+    var hints = S.q ? '' : '<div class="hintrow">' +
+      ['털', '발도장', '사후경직', '국화꽃', '염습실 문'].map(function (w) {
+        return '<button class="hint" data-act="hint" data-arg="' + esc(w) + '">' + esc(w) + '</button>';
+      }).join('') + '</div>';
+
+    return topbar() +
+      '<main class="screen">' +
+        '<section class="pagehead">' +
+          '<div class="kick">' + IC.list + ' INDEX · 전체 교육 목차</div>' +
+          '<h1>무엇을 배울까요</h1>' +
+          '<p class="lede">카테고리와 단계를 골라 바로 이동할 수 있습니다. 열람한 단계는 <b>열람</b> 표시로 구분됩니다. (열람 ' + seen + ' / ' + TOTAL + ')</p>' +
+          '<div class="searchwrap"><div class="searchbox">' + IC.search +
+            '<input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="검색 · 털, 발도장, 사후경직, 국화꽃, 염습실 문" value="' + esc(S.q) + '" aria-label="교육 내용 검색">' +
+            '<button class="clr" id="q-clear" data-act="clear-q" aria-label="검색어 지우기"' + (S.q ? '' : ' hidden') + '>' + IC.x + '</button>' +
+          '</div>' +
+          '<div id="toc-hints">' + hints + '</div>' +
+          '</div>' +
+          completeBtn +
+        '</section>' +
+        '<div id="toc-body">' + tocBody() + '</div>' +
+        footHome() +
+      '</main>';
+  }
+
+  function updateTocBody() {
+    var body = document.getElementById('toc-body');
+    if (body) body.innerHTML = tocBody();
+    var hints = document.getElementById('toc-hints');
+    if (hints) {
+      hints.innerHTML = S.q ? '' : '<div class="hintrow">' +
+        ['털', '발도장', '사후경직', '국화꽃', '염습실 문'].map(function (w) {
+          return '<button class="hint" data-act="hint" data-arg="' + esc(w) + '">' + esc(w) + '</button>';
+        }).join('') + '</div>';
+    }
+    var clr = document.getElementById('q-clear');
+    if (clr) clr.hidden = !S.q;
+  }
+
+  /* ---------- 09. 화면: STEP ---------- */
+  function stepHTML() {
+    var it = FLAT[S.idx], st = it.step, cat = it.cat;
+    var out = '';
+    out += '<section class="stephead">' +
+      '<div class="crumb"><span class="mono">CATEGORY ' + esc(cat.no) + '</span><span class="dot"></span><span class="cat">' + esc(cat.title) + '</span></div>' +
+      '<div class="stepnum"><span class="no mono">STEP ' + pad(it.no) + (st.role === 'observe' ? ' · 관찰 학습' : '') + '</span>' +
+      '<span class="mono" style="font-size:11.5px;color:var(--ink-3)">' + pad(it.no) + ' / ' + TOTAL + '</span></div>' +
+      pipsHTML(S.idx) +
+      '<h1 class="steptitle">' + esc(st.title) + '</h1>' +
+      '</section>';
+
+    if (st.role === 'observe') {
+      out += '<div class="rolebanner">' + IC.user + '<span>' + esc(M.observeBanner) + '</span></div>';
+    }
+
+    if (st.notice && st.notice.length) {
+      out += '<div class="cards">' + st.notice.map(function (t) {
+        return '<div class="card tint"><p>' + esc(t) + '</p></div>';
+      }).join('') + '</div>';
+    }
+
+    var cards = '';
+    if (st.goal && st.goal.length) {
+      cards += '<div class="card">' + cardHead(IC.target, '교육 목표') + st.goal.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
+    }
+    if (st.tasks && st.tasks.length) {
+      cards += '<div class="card">' + cardHead(IC.clip, '수행 업무', st.tasksOrdered ? st.tasks.length + '항목' : null) +
+        listHTML(st.tasks, !!st.tasksOrdered) + '</div>';
+    }
+    if (cards) out += '<div class="cards">' + cards + '</div>';
+
+    if (st.sections && st.sections.length) {
+      out += '<div class="cards">' + st.sections.map(function (s) {
+        return '<div class="card"><div class="subsec"><div class="subsec-h"><span class="dot"></span>' + esc(s.label) + '</div>' +
+          (s.lines || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div></div>';
+      }).join('') + '</div>';
+    }
+
+    if (st.flow && st.flow.length) {
+      out += '<section class="speechcard" aria-label="보호자 응대 멘트">' +
+        '<div class="speechcard-h"><span class="sv">' + IC.quote + '</span>' +
+        '<span class="st">보호자 응대 멘트' + (st.role === 'observe' ? ' · 담당 지도사 수행' : '') + '</span>' +
+        '<span class="sub">원문 그대로</span></div>' +
+        '<div class="flow">' + st.flow.map(function (f) {
+          if (f.k === 'say') return '<div class="bubble">' + esc(f.t) + '</div>';
+          if (f.k === 'do') return '<div class="donote"><span class="dk">행동</span><span>' + esc(f.t) + '</span></div>';
+          if (f.k === 'h') return '<div class="flowh"><b>' + esc(f.t) + '</b></div>';
+          if (f.k === 'caution' && st.cautions && st.cautions[f.ref]) {
+            return '<div class="donote" style="border-style:solid"><span class="dk">주의</span><span>' + esc(st.cautions[f.ref].text) + '</span></div>';
+          }
+          return '';
+        }).join('') + '</div>' +
+        '</section>';
+    }
+
+    if (st.guidance && st.guidance.items && st.guidance.items.length) {
+      out += '<div class="cards"><div class="card">' + cardHead(IC.flag, esc(st.guidance.label || '행동 지침')) +
+        listHTML(st.guidance.items, !!st.guidance.ordered) + '</div></div>';
+    }
+
+    if (st.branch && st.branch.items && st.branch.items.length) {
+      out += '<div class="cards"><div class="card"><div class="subsec"><div class="subsec-h"><span class="dot"></span>' + esc(st.branch.label || '업무 전환') + '</div>' +
+        listHTML(st.branch.items, false) + '</div></div></div>';
+    }
+
+    if (st.cases && st.cases.length) {
+      out += '<div class="cards">' + st.cases.map(function (c) {
+        return '<article class="casecard">' +
+          '<div class="casecard-h"><span class="cn mono">' + esc(c.no) + '</span><h3>' + esc(c.title) + '</h3></div>' +
+          '<div class="casecard-b">' +
+          (c.lines || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
+          (c.flow || []).map(function (f) {
+            if (f.k === 'say') return '<div class="bubble">' + esc(f.t) + '</div>';
+            if (f.k === 'do') return '<div class="donote"><span class="dk">행동</span><span>' + esc(f.t) + '</span></div>';
+            return '';
+          }).join('') +
+          '</div></article>';
+      }).join('') + '</div>';
+    }
+
+    if (st.best && st.worst) out += bwHTML(st);
+
+    if (st.impact && st.impact.length) {
+      out += '<section class="impact">' + cardHead(IC.heart, '해당 행동이 보호자에게 미치는 영향') +
+        st.impact.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</section>';
+    }
+
+    (st.cautions || []).forEach(function (c) {
+      var crit = c.kind === 'critical';
+      out += '<section class="caution' + (crit ? ' critical' : '') + '">' +
+        '<div class="ch"><span class="ci">' + IC.alert + '</span><span class="ct">' + esc(c.label || '필수 주의사항') + '</span>' +
+        (crit ? '<span class="badge">반드시</span>' : '') + '</div>' +
+        '<p>' + esc(c.text) + '</p></section>';
+    });
+
+    (st.checks || []).forEach(function (t) {
+      out += '<section class="check"><div class="ch"><span class="ci">' + IC.shield + '</span><span class="ct">필수 확인 사항</span></div><p>' + esc(t) + '</p></section>';
+    });
+
+    if (st.keyPoints && st.keyPoints.length) {
+      out += '<section class="keypoint"><div class="kt">핵심 교육 포인트</div>' +
+        st.keyPoints.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</section>';
+    }
+
+    if (st.learning && st.learning.length) {
+      out += '<section class="learn"><div class="ch"><span class="ci">' + IC.user + '</span><span class="ct">' + (st.role === 'observe' ? '보조 지도사 학습 사항' : '선임 지도사를 통한 학습 사항') + '</span></div>' +
+        listHTML(st.learning, false) + '</section>';
+    }
+
+    var prevIt = S.idx > 0 ? FLAT[S.idx - 1] : null;
+    var nextIt = S.idx < TOTAL - 1 ? FLAT[S.idx + 1] : null;
+    var nextLabel = nextIt ? '다음 단계' : '교육 완료';
+    var nav = '<nav class="nav" aria-label="단계 이동"><div class="nav-in">' +
+      '<button class="tocbtn" data-act="go-toc" aria-label="전체 교육 목차">' + IC.list + '</button>' +
+      '<div class="nav-right">' +
+        '<button class="btn ghost sm" data-act="prev"' + (prevIt ? '' : ' disabled') + '>' + IC.left + '이전 단계</button>' +
+        '<button class="btn sm" data-act="next">' + nextLabel + IC.right + '</button>' +
+      '</div>' +
+      '</div></nav>';
+
+    return topbar() + '<main class="screen" style="padding-bottom:6px">' + out + '</main>' + nav;
+  }
+
+  function bwHTML(st) {
+    var b = st.best, w = st.worst;
+    var bestPanel =
+      '<div class="bw-label">' + IC.check + ' BEST · 올바른 행동</div>' +
+      listHTML(b.items || [], false) +
+      (b.why ? '<div class="supp"><div class="supp-h"><span class="supp-chip">교육용 보충 해설</span><span class="supp-k">바람직한 이유</span></div><p>' + esc(b.why) + '</p></div>' : '') +
+      (b.impression ? '<div class="supp"><div class="supp-h"><span class="supp-chip">교육용 보충 해설</span><span class="supp-k">보호자에게 전달되는 긍정적인 인상</span></div><p>' + esc(b.impression) + '</p></div>' : '') +
+      '';
+    var worstPanel =
+      '<div class="bw-label">' + IC.alert + ' WORST · 잘못된 행동</div>' +
+      listHTML(w.items || [], false) +
+      (w.quote ? '<div class="quote-worst"><span class="ql">잘못된 응대 멘트 예시</span>' + esc(w.quote) + '</div>' : '') +
+      (w.why ? '<div class="supp"><div class="supp-h"><span class="supp-chip">교육용 보충 해설</span><span class="supp-k">하면 안 되는 이유</span></div><p>' + esc(w.why) + '</p></div>' : '') +
+      (w.feeling ? '<div class="supp"><div class="supp-h"><span class="supp-chip">교육용 보충 해설</span><span class="supp-k">보호자가 느낄 수 있는 불편함·부정적 감정</span></div><p>' + esc(w.feeling) + '</p></div>' : '') +
+      (w.fix ? '<div class="supp"><div class="supp-h"><span class="supp-chip">교육용 보충 해설</span><span class="supp-k">올바른 행동으로 개선하는 방법</span></div><p>' + esc(w.fix) + '</p></div>' : '') +
+      '<p class="supp-note">‘교육용 보충 해설’은 회사 확정 지침이 아니라 이해를 돕기 위한 교육용 제안입니다. 실제 판단은 지점 지침과 선임 지도사 안내를 따릅니다.</p>';
+    return '<section class="bw">' +
+      '<div class="bw-tabs" role="tablist" aria-label="행동 예시 비교">' +
+        '<button class="bw-tab" role="tab" data-act="tab" data-arg="best" data-tab="best" aria-selected="' + (S.tab === 'best') + '">' + IC.check + 'BEST 행동</button>' +
+        '<button class="bw-tab" role="tab" data-act="tab" data-arg="worst" data-tab="worst" aria-selected="' + (S.tab === 'worst') + '">' + IC.alert + 'WORST 행동</button>' +
+      '</div>' +
+      '<div class="bw-body">' +
+        '<div class="bw-panel best"' + (S.tab === 'best' ? '' : ' hidden') + '>' + bestPanel + '</div>' +
+        '<div class="bw-panel worst"' + (S.tab === 'worst' ? '' : ' hidden') + '>' + worstPanel + '</div>' +
+      '</div>' +
+      '</section>';
+  }
+
+  /* ---------- 10. 화면: 완료 ---------- */
+  function completeHTML() {
+    var seen = seenCount();
+    return topbar() +
+      '<main class="screen">' +
+        '<section class="done">' +
+          '<div class="done-mark">' + IC.check + '</div>' +
+          '<div class="kick">' + (seen >= TOTAL ? TOTAL : '열람 ' + pad(seen)) + ' / ' + TOTAL + ' · ' + esc(M.course) + '</div>' +
+          '<h1>' + esc(M.completeTitle) + '</h1>' +
+          '<div class="lines">' + M.completeLines.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' +
+          '<div class="noticebox"><div class="nb-h">' + IC.alert + ' 준비 중인 교육</div><p>' + esc(M.pendingNotice) + '</p></div>' +
+          '<div class="disclaim">' + esc(M.disclaimer) + '<br>학습 기록은 이 브라우저에만 저장되며, 다른 기기와 연동되지 않습니다.</div>' +
+          '<div class="done-acts">' +
+            '<button class="btn ghost" data-act="go-cautions">' + IC.alert + ' 핵심 주의사항 다시 보기</button>' +
+            '<button class="btn ghost" data-act="go-worst">' + IC.flag + ' WORST 행동 모아보기</button>' +
+            '<button class="btn ghost" data-act="go-toc">' + IC.list + ' 전체 교육 목차 보기</button>' +
+            '<button class="btn ghost" data-act="restart">' + IC.reset + ' 처음부터 다시 학습하기</button>' +
+            '<button class="btn" data-act="go-home">' + IC.home + ' 메인 화면으로 이동</button>' +
+          '</div>' +
+        '</section>' +
+        footHome() +
+      '</main>';
+  }
+
+  /* ---------- 11. 화면: 핵심 주의사항 복습 ---------- */
+  function cautionsHTML() {
+    var groups = '';
+    var total = 0;
+    D.categories.forEach(function (cat) {
+      if (cat.pending) return;
+      var items = [];
+      (cat.steps || []).forEach(function (st) {
+        var it = byId(st.id);
+        (st.cautions || []).forEach(function (c) {
+          items.push({ it: it, kind: c.kind || 'warn', label: c.label || '필수 주의사항', text: c.text });
+        });
+        (st.checks || []).forEach(function (t) {
+          items.push({ it: it, kind: 'check', label: '필수 확인 사항', text: t });
+        });
+      });
+      if (!items.length) return;
+      total += items.length;
+      groups += '<section class="group"><div class="group-h">' +
+        '<span class="cno mono">CATEGORY ' + esc(cat.no) + '</span>' +
+        '<h2>' + esc(cat.title) + '</h2>' +
+        '<span class="gmeta">' + items.length + '</span></div>' +
+        items.map(function (o) {
+          var kindCls = o.kind === 'critical' ? 'crit' : (o.kind === 'check' ? 'check' : 'warn');
+          return '<button class="item" data-act="open-step" data-arg="' + o.it.no + '">' +
+            '<span class="item-h"><span class="sn mono">STEP ' + pad(o.it.no) + '</span>' +
+            '<span class="kind ' + kindCls + '">' + esc(o.label) + '</span>' +
+            '<span class="go">단계 열기 →</span></span>' +
+            '<p>' + esc(o.text) + '</p>' +
+            '<span class="stt">' + esc(o.it.step.title) + '</span>' +
+            '</button>';
+        }).join('') +
+        '</section>';
+    });
+
+    return topbar() +
+      '<main class="screen">' +
+        '<section class="pagehead">' +
+          '<div class="kick">' + IC.alert + ' REVIEW · 핵심 주의사항</div>' +
+          '<h1>놓치면 안 되는 것만 모았습니다</h1>' +
+          '<p class="lede">각 단계에 등록된 필수 주의사항과 필수 확인 사항 ' + total + '건입니다. 항목을 누르면 해당 교육 단계로 이동합니다.</p>' +
+        '</section>' +
+        groups +
+        '<div class="cta" style="margin-top:24px">' +
+          '<button class="btn ghost" data-act="go-worst">' + IC.flag + ' WORST 행동 모아보기</button>' +
+          '<button class="btn ghost" data-act="go-toc">' + IC.list + ' 전체 교육 목차 보기</button>' +
+        '</div>' +
+        footHome() +
+      '</main>';
+  }
+
+  /* ---------- 12. 화면: WORST 모아보기 ---------- */
+  function worstHTML() {
+    var groups = '', total = 0;
+    D.categories.forEach(function (cat) {
+      if (cat.pending) return;
+      var rows = '';
+      (cat.steps || []).forEach(function (st) {
+        if (!st.worst || !st.worst.items || !st.worst.items.length) return;
+        var it = byId(st.id);
+        st.worst.items.forEach(function (t, i) {
+          total++;
+          var key = st.id + '#' + i;
+          var open = S.openWorst === key;
+          rows += '<div class="worstitem">' +
+            '<button class="worstitem-h" data-act="toggle-worst" data-arg="' + key + '" data-no="' + it.no + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+              '<span class="num">' + (i + 1) + '</span>' +
+              '<span class="wt">' + esc(t) + '</span>' +
+              '<span class="wg">' + IC.down + '</span>' +
+            '</button>' +
+            '<div class="worstitem-b"' + (open ? '' : ' hidden') + '>' +
+              '<div><div class="stl">교육용 보충 해설 · 하면 안 되는 이유</div><p>' + esc(st.worst.why || '—') + '</p></div>' +
+              '<div><div class="stl">교육용 보충 해설 · 보호자가 느낄 수 있는 감정</div><p>' + esc(st.worst.feeling || '—') + '</p></div>' +
+              '<div><div class="stl">교육용 보충 해설 · 개선 방법</div><p>' + esc(st.worst.fix || '—') + '</p></div>' +
+              (st.impact && st.impact.length ? '<div><div class="stl">해당 행동이 보호자에게 미치는 영향</div><p>' + esc(st.impact.join(' ')) + '</p></div>' : '') +
+              '<div class="jump"><button class="btn soft sm" data-act="open-step" data-arg="' + it.no + '">STEP ' + pad(it.no) + ' · ' + esc(st.title) + ' 열기 →</button></div>' +
+            '</div>' +
+          '</div>';
+        });
+      });
+      if (!rows) return;
+      groups += '<section class="group"><div class="group-h">' +
+        '<span class="cno mono">CATEGORY ' + esc(cat.no) + '</span>' +
+        '<h2>' + esc(cat.title) + '</h2></div>' + rows + '</section>';
+    });
+
+    return topbar() +
+      '<main class="screen">' +
+        '<section class="pagehead">' +
+          '<div class="kick">' + IC.flag + ' REVIEW · WORST 행동</div>' +
+          '<h1>무심코 하게 되는 행동들</h1>' +
+          '<p class="lede">전체 ' + total + '건의 WORST 행동입니다. 항목을 누르면 이유·감정·개선 방법과 해당 단계로 가는 링크가 열립니다.</p>' +
+        '</section>' +
+        groups +
+        '<div class="cta" style="margin-top:24px">' +
+          '<button class="btn ghost" data-act="go-cautions">' + IC.alert + ' 핵심 주의사항 다시 보기</button>' +
+          '<button class="btn ghost" data-act="go-toc">' + IC.list + ' 전체 교육 목차 보기</button>' +
+        '</div>' +
+        footHome() +
+      '</main>';
+  }
+
+  /* ---------- 13. 렌더 ---------- */
+  var lastRenderKey = '';
+  function render() {
+    var html = '';
+    if (S.view === 'home') html = homeHTML();
+    else if (S.view === 'toc') html = tocHTML();
+    else if (S.view === 'step') html = stepHTML();
+    else if (S.view === 'complete') html = completeHTML();
+    else if (S.view === 'cautions') html = cautionsHTML();
+    else if (S.view === 'worst') html = worstHTML();
+    else html = homeHTML();
+
+    var key = S.view + '|' + S.idx + '|' + S.tab;
+    var changed = key !== lastRenderKey;
+    lastRenderKey = key;
+    app.innerHTML = html;
+    document.body.classList.toggle('has-nav', S.view === 'step');
+    document.body.classList.toggle('reading', S.view !== 'toc');
+    modalRoot.innerHTML = S.confirm ? modalHTML() : '';
+
+    if (changed && window.__firstRenderDone) {
+      var h = app.querySelector('h1');
+      if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) { } }
+    }
+    window.__firstRenderDone = true;
+  }
+
+  function modalHTML() {
+    return '<div class="modal-back" data-act="modal-back" role="dialog" aria-modal="true" aria-labelledby="mtitle">' +
+      '<div class="modal">' +
+        '<div class="mi">' + IC.alert + '</div>' +
+        '<h3 id="mtitle">학습 기록을 초기화할까요?</h3>' +
+        '<p>이 브라우저에 저장된 열람 기록과 마지막 학습 위치가 삭제됩니다. 되돌릴 수 없으며, 교육 내용 자체는 그대로 남습니다.</p>' +
+        '<div class="acts">' +
+          '<button class="btn ghost" data-act="reset-cancel">취소</button>' +
+          '<button class="btn" data-act="reset-yes">초기화</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ---------- 14. 동작 ---------- */
+  function goStep(no) {
+    var i = Math.max(0, Math.min(TOTAL - 1, (parseInt(no, 10) || 1) - 1));
+    pushView('step', i);
+  }
+  function nextStep() {
+    if (S.idx < TOTAL - 1) { pushView('step', S.idx + 1); return; }
+    if (allSeen()) { pushView('complete'); return; }
+    // 마지막 단계인데 아직 보지 않은 단계가 남아 있는 경우
+    var seen = readSeen();
+    for (var i = 0; i < TOTAL; i++) {
+      if (seen.indexOf(FLAT[i].step.id) < 0) {
+        toast('아직 열람하지 않은 단계가 있어 이어서 안내합니다.');
+        pushView('step', i);
+        return;
+      }
+    }
+    pushView('complete');
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    var arg = el.getAttribute('data-arg');
+
+    switch (act) {
+      case 'go-home': pushView('home'); break;
+      case 'go-toc': pushView('toc'); break;
+      case 'go-complete': pushView('complete'); break;
+      case 'go-cautions': pushView('cautions'); break;
+      case 'go-worst': pushView('worst'); break;
+      case 'start': pushView('step', 0); break;
+      case 'resume': {
+        var last = lsGet('last'), it = last ? byId(last) : null;
+        pushView('step', it ? it.no - 1 : 0);
+        break;
+      }
+      case 'open-step': goStep(arg); break;
+      case 'prev': if (S.idx > 0) pushView('step', S.idx - 1); break;
+      case 'next': nextStep(); break;
+      case 'restart': lsDel('last'); pushView('step', 0); break;
+      case 'tab':
+        S.tab = (arg === 'worst') ? 'worst' : 'best';
+        render();
+        break;
+      case 'toggle-worst':
+        S.openWorst = (S.openWorst === arg) ? null : arg;
+        render();
+        break;
+      case 'hint':
+        S.q = arg;
+        updateTocBody();
+        var inp = document.getElementById('q');
+        if (inp) { inp.value = S.q; inp.focus(); try { inp.setSelectionRange(S.q.length, S.q.length); } catch (e2) { } }
+        break;
+      case 'clear-q':
+        S.q = '';
+        updateTocBody();
+        var inp2 = document.getElementById('q');
+        if (inp2) { inp2.value = ''; inp2.focus(); }
+        break;
+      case 'ask-reset': S.confirm = true; render(); break;
+      case 'reset-cancel': S.confirm = false; render(); break;
+      case 'modal-back':
+        if (e.target === el) { S.confirm = false; render(); }
+        break;
+      case 'reset-yes':
+        resetRecords();
+        S.confirm = false;
+        lastRenderKey = '';
+        pushView('home');
+        toast('학습 기록을 초기화했습니다.');
+        break;
+      default: break;
+    }
+  });
+
+  // 검색 입력 (목차 화면) — 입력창을 다시 그리지 않아 한글 조합이 끊기지 않습니다.
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || t.id !== 'q') return;
+    S.q = t.value;
+    updateTocBody();
+  });
+
+  // 키보드: ESC로 모달 닫기
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && S.confirm) { S.confirm = false; render(); }
+    if (e.key === 'ArrowLeft' && S.view === 'step' && !S.confirm && document.activeElement.tagName !== 'INPUT') {
+      if (S.idx > 0) pushView('step', S.idx - 1);
+    }
+    if (e.key === 'ArrowRight' && S.view === 'step' && !S.confirm && document.activeElement.tagName !== 'INPUT') {
+      nextStep();
+    }
+  });
+
+  /* ---------- 15. 시작 ---------- */
+  (function boot() {
+    var st = parseHash();
+    if (!location.hash) {
+      try { window.history.replaceState({ v: 'home', i: 0 }, '', hashFor('home')); } catch (e) { }
+      S.view = 'home';
+      render();
+    } else {
+      if (st.v === 'step') {
+        st.i = Math.max(0, Math.min(TOTAL - 1, st.i));
+        S.idx = st.i;
+        markSeen(FLAT[st.i].step.id);
+      }
+      S.view = st.v;
+      render();
+    }
+  })();
+
+  // 외부에서 데이터/상태를 점검할 수 있도록 (검수용)
+  window.__TRAINING__ = {
+    data: D, flat: FLAT, total: TOTAL, state: S,
+    goto: function (v, i) { pushView(v, i); },
+    search: search
+  };
+})();
+</script>
+</body>
+</html>
